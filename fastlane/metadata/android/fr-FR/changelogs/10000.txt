@@ -1,0 +1,1 @@
+Première version de PolicyScope : comparatif de polices, simulateur de franchises, liste de contrôle et scanner Gemini Pro optionnel.

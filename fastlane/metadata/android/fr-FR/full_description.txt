@@ -1,0 +1,10 @@
+PolicyScope (`com.northfield.policyscope`) est une application Android locale et sans publicité pour comparer les polices d'assurance habitation et auto côte à côte.
+
+Fonctionnalités Clés:
+- Comparateur de Matrice: Comparez couvertures A/B/C/D, franchises fixes vs en pourcentage et règles de toit ACV/RCV.
+- Simulateur de Franchise Interactif: Glissez le montant du sinistre pour calculer votre reste à charge exact.
+- Liste de Contrôle des Lacunes: Identifiez les garanties manquantes et exportez des listes pour votre courtier.
+- Widget Glance: Suivez les renouvellements sur votre écran d'accueil.
+- PolicyScope Pro: Débloquez l'analyse IA Gemini 2.5 Flash, les PDF courtiers et la synchro cloud optionnelle.
+
+PolicyScope fonctionne 100% hors ligne sans publicité ni connexion obligatoire.

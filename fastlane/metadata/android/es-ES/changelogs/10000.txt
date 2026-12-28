@@ -1,0 +1,1 @@
+Lanzamiento inicial de PolicyScope: comparación local de pólizas, simulador de deducibles, lista de brechas, widget de Glance y escáner Gemini Pro opcional.

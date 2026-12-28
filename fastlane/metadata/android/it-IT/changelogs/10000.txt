@@ -1,0 +1,1 @@
+Versione iniziale di PolicyScope: confronto polizze, simulatore franchigia, checklist lacune e scanner Gemini Pro opzionale.

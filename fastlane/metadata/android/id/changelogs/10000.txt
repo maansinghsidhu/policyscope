@@ -1,0 +1,1 @@
+Rilis perdana PolicyScope: perbandingan polis offline, simulator risiko, daftar periksa kesenjangan, widget Glance, dan pemindai AI Gemini.

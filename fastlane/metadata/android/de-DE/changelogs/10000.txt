@@ -1,0 +1,1 @@
+Erste Version von PolicyScope: Policenvergleich, Selbstbehalt-Simulator, Lücken-Checkliste und optionaler Gemini Pro Scanner.

@@ -1,0 +1,1 @@
+PolicyScope 최초 출시: 오프라인 보험 증권 비교, 자기부담금 시뮬레이터, 보장 공백 체크리스트, Glance 위젯 및 Gemini Pro 스캐너.

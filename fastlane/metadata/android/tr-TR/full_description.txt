@@ -1,0 +1,10 @@
+PolicyScope (`com.northfield.policyscope`), konut, kiracı ve kasko sigortası poliçe özetlerini yan yana karşılaştırmak için yerel ve reklamsız bir Android uygulamasıdır.
+
+Temel Özellikler:
+- Yan Yana Matris Karşılaştırma: Teminat limitlerini, sabit ve yüzde bazlı muafiyetleri kolayca kıyaslayın.
+- İnteraktif Muafiyet ve Tazminat Simülatörü: Hasar miktarını kaydırarak cebinizden çıkacak net tutarı hesaplayın.
+- Teminat Açığı Kontrol Listesi: Eksik ek teminatları tespit edin ve acenteniz için rapor dışa aktarın.
+- Glance Ana Ekran Widget'ı: Poliçe yenileme sürelerini ve acil muafiyet kartlarını takip edin.
+- PolicyScope Pro: Gemini 2.5 Flash çok modlu poliçe tarama, broker PDF paketi ve şifreli bulut senkronizasyonu.
+
+PolicyScope %100 çevrimdışı çalışır, reklam barındırmaz ve zorunlu giriş istemez.

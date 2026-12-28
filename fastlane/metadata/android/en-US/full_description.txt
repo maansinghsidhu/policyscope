@@ -1,0 +1,10 @@
+PolicyScope (`com.northfield.policyscope`) is a local-first, zero-ad Android utility for comparing homeowners, renters, and auto insurance declaration pages side by side.
+
+Key Features:
+- Side-by-Side Matrix Grid Comparator: Compare Coverage A/B/C/D/E/F, flat vs. percentage wind/hail deductibles, and ACV vs. RCV roof settlement rules.
+- Interactive Deductible Waterfall Simulator: Drag the loss slider to calculate exact out-of-pocket exposure vs. carrier payout.
+- Coverage Gap Checklist: Identify missing endorsements (water backup, ordinance/law, gap insurance) and export agent review lists.
+- Jetpack Glance Widget: Track policy renewal countdowns and emergency deductible quick-cards right on your home screen.
+- PolicyScope Pro: Unlock Gemini 2.5 Flash multimodal dec-page scanning, Broker PDF export, 3+ carrier comparison, and optional encrypted Google Cloud Binder sync.
+
+PolicyScope operates 100% offline with zero ads and zero mandatory login.
