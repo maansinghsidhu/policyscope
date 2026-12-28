@@ -96,15 +96,24 @@ fun PolicyScopeRootScreen(
                 isProActive = state.isProActive,
                 activeTab = activeTab,
                 onSelectTab = { activeTabName = it.name },
-                onAddOrScanPolicy = { editingPolicyId = null; showEditorSheet = true },
+                onAddOrScanPolicy = {
+                    editingPolicyId = null
+                    showEditorSheet = true
+                },
                 onOpenPro = { showProSheet = true },
                 onOpenSettings = { showSettingsDialog = true },
             )
         },
         bottomBar = {
             BottomWorkspaceBar(
-                onAddPolicy = { editingPolicyId = null; showEditorSheet = true },
-                onAiScan = { editingPolicyId = null; showEditorSheet = true },
+                onAddPolicy = {
+                    editingPolicyId = null
+                    showEditorSheet = true
+                },
+                onAiScan = {
+                    editingPolicyId = null
+                    showEditorSheet = true
+                },
             )
         },
     ) { innerPadding ->
@@ -115,7 +124,10 @@ fun PolicyScopeRootScreen(
             onSelectScenario = viewModel::selectScenario,
             onLossChange = viewModel::updateSimulatedLoss,
             onSelectSlot = viewModel::selectPolicySlot,
-            onEditPolicy = { editingPolicyId = it.id; showEditorSheet = true },
+            onEditPolicy = {
+                editingPolicyId = it.id
+                showEditorSheet = true
+            },
             onToggleGap = viewModel::toggleGapChecked,
             onExportCsv = {
                 viewModel.buildCsvShareIntent()?.let {
@@ -132,7 +144,10 @@ fun PolicyScopeRootScreen(
                 }
             },
             onOpenPro = { showProSheet = true },
-            onAddFirstPolicy = { editingPolicyId = null; showEditorSheet = true },
+            onAddFirstPolicy = {
+                editingPolicyId = null
+                showEditorSheet = true
+            },
             onRetry = viewModel::clearStatusMessages,
         )
     }

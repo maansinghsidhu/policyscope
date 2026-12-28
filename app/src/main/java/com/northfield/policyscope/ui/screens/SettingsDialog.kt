@@ -61,7 +61,10 @@ fun SettingsDialog(
                     tag = "switch_settings_pro_preview",
                 )
                 OutlinedButton(
-                    onClick = { onDismiss(); onOpenPaywall() },
+                    onClick = {
+                        onDismiss()
+                        onOpenPaywall()
+                    },
                     modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("btn_open_sync_paywall"),
                 ) {
                     Text(stringResource(R.string.settings_cloud_sync))

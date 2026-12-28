@@ -119,8 +119,11 @@ object PolicyComparisonEngine {
                 (policy.dwellingCoverageAUsd + policy.personalPropertyCUsd + ordLawBonus).coerceAtLeast(0.0)
             }
             ClaimScenarioType.AUTO_COLLISION ->
-                if (policy.hasGapLoanCoverage) max(policy.dwellingCoverageAUsd, 65_000.0)
-                else policy.dwellingCoverageAUsd.coerceAtLeast(0.0)
+                if (policy.hasGapLoanCoverage) {
+                    max(policy.dwellingCoverageAUsd, 65_000.0)
+                } else {
+                    policy.dwellingCoverageAUsd.coerceAtLeast(0.0)
+                }
             ClaimScenarioType.UNINSURED_MOTORIST -> policy.uninsuredMotoristLimitUsd.coerceAtLeast(0.0)
         }
 
