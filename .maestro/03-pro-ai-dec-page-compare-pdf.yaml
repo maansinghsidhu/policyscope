@@ -20,11 +20,6 @@ appId: com.northfield.policyscope
       id: "badge_pro_active"
     direction: UP
     timeout: 10000
-- scrollUntilVisible:
-    element:
-      id: "btn_close_pro_sheet"
-    direction: DOWN
-    timeout: 10000
 - tapOn:
     id: "btn_close_pro_sheet"
 - extendedWaitUntil:
@@ -46,14 +41,13 @@ appId: com.northfield.policyscope
 - extendedWaitUntil:
     visible:
       id: "txt_ai_status"
-    timeout: 10000
-- scrollUntilVisible:
-    element:
-      id: "btn_close_editor"
-    direction: DOWN
-    timeout: 10000
+    timeout: 15000
 - tapOn:
     id: "btn_close_editor"
+- extendedWaitUntil:
+    visible:
+      id: "tab_checklist"
+    timeout: 10000
 - tapOn:
     id: "tab_checklist"
 - extendedWaitUntil:

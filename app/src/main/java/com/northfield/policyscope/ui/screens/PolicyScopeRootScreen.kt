@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
@@ -447,54 +448,99 @@ private fun WorkspaceBody(
             innerPadding = innerPadding,
             onAddFirstPolicy = onAddFirstPolicy,
         )
-        else -> LazyColumn(
-            modifier = Modifier.fillMaxSize().padding(innerPadding).testTag("workspace_scroll_list"),
-            contentPadding = PaddingValues(16.dp),
-            verticalArrangement = Arrangement.spacedBy(14.dp),
-        ) {
-            item { ScenarioChipStrip(selectedScenario = state.selectedScenario, onSelectScenario = onSelectScenario) }
-            when (activeTab) {
-                WorkspaceTab.MATRIX -> item {
-                    MatrixGridComparatorCard(
-                        policies = state.policies,
-                        policyA = policyA,
-                        policyB = policyB,
-                        policyC = state.policyC,
-                        isProActive = state.isProActive,
-                        rows = state.matrixRows,
-                        onSelectSlot = onSelectSlot,
-                        onEditPolicy = onEditPolicy,
-                        onUpgradePro = onOpenPro,
-                    )
-                }
-                WorkspaceTab.SIMULATOR -> {
-                    val wfA = state.waterfallA
-                    val wfB = state.waterfallB
-                    if (wfA != null && wfB != null) {
-                        item {
-                            ClaimWaterfallCanvasCard(
-                                waterfallA = wfA,
-                                waterfallB = wfB,
-                                grossLossUsd = state.simulatedLossUsd,
-                                onLossChange = onLossChange,
-                            )
-                        }
+        else -> WorkspacePopulatedBody(
+            state = state,
+            activeTab = activeTab,
+            innerPadding = innerPadding,
+            policyA = policyA,
+            policyB = policyB,
+            onSelectScenario = onSelectScenario,
+            onLossChange = onLossChange,
+            onSelectSlot = onSelectSlot,
+            onEditPolicy = onEditPolicy,
+            onToggleGap = onToggleGap,
+            onExportCsv = onExportCsv,
+            onShareChecklist = onShareChecklist,
+            onExportBrokerPdf = onExportBrokerPdf,
+            onOpenPro = onOpenPro,
+        )
+    }
+}
+
+@Composable
+private fun WorkspacePopulatedBody(
+    state: PolicyScopeUiState,
+    activeTab: WorkspaceTab,
+    innerPadding: PaddingValues,
+    policyA: PolicyProfile,
+    policyB: PolicyProfile,
+    onSelectScenario: (ClaimScenarioType) -> Unit,
+    onLossChange: (Double) -> Unit,
+    onSelectSlot: (Int, String) -> Unit,
+    onEditPolicy: (PolicyProfile) -> Unit,
+    onToggleGap: (String) -> Unit,
+    onExportCsv: () -> Unit,
+    onShareChecklist: () -> Unit,
+    onExportBrokerPdf: () -> Unit,
+    onOpenPro: () -> Unit,
+) {
+    val listState = rememberLazyListState()
+    LaunchedEffect(activeTab) {
+        listState.scrollToItem(0)
+    }
+    LazyColumn(
+        state = listState,
+        modifier = Modifier.fillMaxSize().padding(innerPadding).testTag("workspace_scroll_list"),
+        contentPadding = PaddingValues(16.dp),
+        verticalArrangement = Arrangement.spacedBy(14.dp),
+    ) {
+        item {
+            ScenarioChipStrip(
+                selectedScenario = state.selectedScenario,
+                onSelectScenario = onSelectScenario,
+            )
+        }
+        when (activeTab) {
+            WorkspaceTab.MATRIX -> item {
+                MatrixGridComparatorCard(
+                    policies = state.policies,
+                    policyA = policyA,
+                    policyB = policyB,
+                    policyC = state.policyC,
+                    isProActive = state.isProActive,
+                    rows = state.matrixRows,
+                    onSelectSlot = onSelectSlot,
+                    onEditPolicy = onEditPolicy,
+                    onUpgradePro = onOpenPro,
+                )
+            }
+            WorkspaceTab.SIMULATOR -> {
+                val wfA = state.waterfallA
+                val wfB = state.waterfallB
+                if (wfA != null && wfB != null) {
+                    item {
+                        ClaimWaterfallCanvasCard(
+                            waterfallA = wfA,
+                            waterfallB = wfB,
+                            grossLossUsd = state.simulatedLossUsd,
+                            onLossChange = onLossChange,
+                        )
                     }
                 }
-                WorkspaceTab.CHECKLIST -> item {
-                    GapAlertChecklistSection(
-                        gaps = state.gapFlags,
-                        checkedGapIds = state.checkedGapIds,
-                        bundleAnalysis = state.bundleAnalysis,
-                        policies = state.policies,
-                        isProActive = state.isProActive,
-                        onToggleGap = onToggleGap,
-                        onExportCsv = onExportCsv,
-                        onShareChecklist = onShareChecklist,
-                        onExportBrokerPdf = onExportBrokerPdf,
-                        onOpenProPaywall = onOpenPro,
-                    )
-                }
+            }
+            WorkspaceTab.CHECKLIST -> item {
+                GapAlertChecklistSection(
+                    gaps = state.gapFlags,
+                    checkedGapIds = state.checkedGapIds,
+                    bundleAnalysis = state.bundleAnalysis,
+                    policies = state.policies,
+                    isProActive = state.isProActive,
+                    onToggleGap = onToggleGap,
+                    onExportCsv = onExportCsv,
+                    onShareChecklist = onShareChecklist,
+                    onExportBrokerPdf = onExportBrokerPdf,
+                    onOpenProPaywall = onOpenPro,
+                )
             }
         }
     }

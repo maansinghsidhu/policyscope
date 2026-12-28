@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
@@ -109,17 +110,11 @@ fun PolicyEditorSheet(
                 .fillMaxWidth()
                 .semantics { testTagsAsResourceId = true }
                 .verticalScroll(rememberScrollState())
+                .navigationBarsPadding()
                 .padding(horizontal = 20.dp, vertical = 8.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            Text(
-                text = if (initialPolicy == null) {
-                    stringResource(R.string.action_add_policy)
-                } else {
-                    stringResource(R.string.action_edit_policy)
-                },
-                style = MaterialTheme.typography.headlineSmall,
-            )
+            EditorSheetHeader(isEditing = initialPolicy != null, onDismiss = onDismiss)
             AiExtractorSection(
                 rawPasteText = rawPasteText,
                 onPasteChange = { rawPasteText = it },
@@ -141,12 +136,6 @@ fun PolicyEditorSheet(
                     onDismiss()
                 },
             )
-            OutlinedButton(
-                onClick = onDismiss,
-                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("btn_close_editor"),
-            ) {
-                Text(stringResource(R.string.action_close))
-            }
             Spacer(modifier = Modifier.height(16.dp))
         }
     }
@@ -161,6 +150,34 @@ fun PolicyEditorSheet(
             },
             onDismiss = { showDeleteConfirm = false },
         )
+    }
+}
+
+@Composable
+private fun EditorSheetHeader(
+    isEditing: Boolean,
+    onDismiss: () -> Unit,
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            text = if (isEditing) {
+                stringResource(R.string.action_edit_policy)
+            } else {
+                stringResource(R.string.action_add_policy)
+            },
+            style = MaterialTheme.typography.headlineSmall,
+            modifier = Modifier.weight(1f),
+        )
+        TextButton(
+            onClick = onDismiss,
+            modifier = Modifier.heightIn(min = 48.dp).testTag("btn_close_editor"),
+        ) {
+            Text(stringResource(R.string.action_close))
+        }
     }
 }
 

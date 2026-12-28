@@ -14,6 +14,7 @@ import com.northfield.policyscope.domain.model.PolicyProfile
 import com.northfield.policyscope.domain.model.RoofSettlement
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import java.time.LocalDate
@@ -63,7 +64,9 @@ class PolicyAiExtractor(
                 FirebaseApp.getApps(context).isNotEmpty()
             }.getOrDefault(false)
             val cloudResult = if (isFirebaseReady) {
-                runCatching { invokeGemini(uri, rawText) }.getOrNull()
+                withTimeoutOrNull(GEMINI_TIMEOUT_MS) {
+                    runCatching { invokeGemini(uri, rawText) }.getOrNull()
+                }
             } else {
                 null
             }
@@ -280,6 +283,7 @@ class PolicyAiExtractor(
 
     private companion object {
         const val MODEL_NAME = "gemini-2.5-flash"
+        const val GEMINI_TIMEOUT_MS = 8_000L
         const val MAX_INLINE_BYTES = 18 * 1024 * 1024
         const val MAX_TEXT_CHARS = 16_000
     }
