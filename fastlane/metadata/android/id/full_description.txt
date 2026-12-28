@@ -1,0 +1,10 @@
+PolicyScope (`com.northfield.policyscope`) adalah utilitas Android bebas iklan dan offline untuk membandingkan halaman deklarasi asuransi rumah, penyewa, dan kendaraan berdampingan.
+
+Fitur Utama:
+- Perbandingan Matriks Berdampingan: Bandingkan pertanggungan, risiko tetap vs persentase, dan aturan penggantian atap.
+- Simulator Pembayaran Risiko Interaktif: Geser slider klaim untuk menghitung saku keluar Anda yang sebenarnya.
+- Daftar Periksa Kesenjangan Cakupan: Identifikasi endorsmen yang hilang dan ekspor daftar ulasan agen.
+- Widget Layar Beranda Glance: Lacak hitung mundur pembaruan polis langsung di layar utama.
+- PolicyScope Pro: Buka pemindaian deklarasi multimodal Gemini 2.5 Flash, ekspor PDF broker, dan sinkronisasi awan.
+
+PolicyScope beroperasi 100% offline tanpa iklan dan tanpa login wajib.

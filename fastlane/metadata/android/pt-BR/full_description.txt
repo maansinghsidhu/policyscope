@@ -1,0 +1,10 @@
+PolicyScope (`com.northfield.policyscope`) é um utilitário Android offline e sem anúncios para comparar páginas de declaração de seguros residenciais e auto lado a lado.
+
+Principais Recursos:
+- Comparador de Matriz Lado a Lado: Compare coberturas A/B/C/D/E/F, franquias fixas vs percentuais e regras de reposição.
+- Simulador Interativo de Franquias: Simule sinistros para calcular seu gasto exato do bolso versus o pagamento da segoradora.
+- Lista de Verificação de Cobertura: Identifique lacunas e exporte relatórios para seu corretor.
+- Widget Glance: Acompanhe renovações diretamente na tela inicial.
+- PolicyScope Pro: Desbloqueie escaneamento Gemini 2.5 Flash, exportação de PDF e sincronização em nuvem opcional.
+
+PolicyScope opera 100% offline, sem anúncios e sem login obrigatório.

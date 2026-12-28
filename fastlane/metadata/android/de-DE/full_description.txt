@@ -1,0 +1,10 @@
+PolicyScope (`com.northfield.policyscope`) ist eine lokale, werbefreie Android-App zum direkten Vergleich von Hausrat-, Wohngebäude- und Kfz-Versicherungspolicen.
+
+Hauptmerkmale:
+- Matrix-Vergleich: Vergleichen Sie Deckungssummen, feste vs. prozentuale Selbstbeteiligungen und Dach-Regeln.
+- Interaktiver Selbstbehalt-Simulator: Berechnen Sie Ihren genauen Eigenanteil bei Schadensfällen per Schieberegler.
+- Lücken-Checkliste: Erkennen Sie fehlende Deckungen und exportieren Sie Berichte für Ihren Makler.
+- Glance-Widget: Behalten Sie Verlängerungsfristen im Blick.
+- PolicyScope Pro: Schalten Sie die Gemini 2.5 Flash KI-Erkennung, Broker-PDFs und Cloud-Synchronisation frei.
+
+PolicyScope arbeitet zu 100% offline ohne Werbung und ohne Anmeldezwang.

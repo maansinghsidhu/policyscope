@@ -1,0 +1,1 @@
+Initial release of PolicyScope: local insurance declaration comparison, deductible waterfall simulator, coverage gap checklist, Glance home widget, and optional Gemini Pro dec-page scanner.
