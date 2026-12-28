@@ -6,7 +6,9 @@ import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -33,7 +35,8 @@ import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.Saver
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -48,9 +51,13 @@ import com.northfield.policyscope.domain.model.DeductibleType
 import com.northfield.policyscope.domain.model.PolicyCategory
 import com.northfield.policyscope.domain.model.PolicyProfile
 import com.northfield.policyscope.domain.model.RoofSettlement
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.encodeToString
+import kotlinx.serialization.json.Json
 import java.time.LocalDate
 import java.util.UUID
 
+@Serializable
 private data class PolicyFormDraft(
     val carrierName: String,
     val policyNumber: String,
@@ -65,6 +72,11 @@ private data class PolicyFormDraft(
     val useAcvRoof: Boolean,
 )
 
+private val PolicyDraftSaver: Saver<PolicyFormDraft, String> = Saver(
+    save = { Json.encodeToString(it) },
+    restore = { Json.decodeFromString(it) },
+)
+
 @Composable
 fun PolicyEditorSheet(
     initialPolicy: PolicyProfile?,
@@ -75,11 +87,11 @@ fun PolicyEditorSheet(
     onDelete: (String) -> Unit,
     onRunAiExtract: (Uri?, String) -> Unit,
 ) {
-    var draft by remember(initialPolicy) {
+    var draft by rememberSaveable(initialPolicy?.id, stateSaver = PolicyDraftSaver) {
         mutableStateOf(initialDraftFromPolicy(initialPolicy))
     }
-    var rawPasteText by remember { mutableStateOf("") }
-    var showDeleteConfirm by remember { mutableStateOf(false) }
+    var rawPasteText by rememberSaveable { mutableStateOf("") }
+    var showDeleteConfirm by rememberSaveable { mutableStateOf(false) }
 
     val photoPicker = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.PickVisualMedia(),
@@ -129,6 +141,12 @@ fun PolicyEditorSheet(
                     onDismiss()
                 },
             )
+            OutlinedButton(
+                onClick = onDismiss,
+                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("btn_close_editor"),
+            ) {
+                Text(stringResource(R.string.action_close))
+            }
             Spacer(modifier = Modifier.height(16.dp))
         }
     }
@@ -261,12 +279,21 @@ private fun ConfirmDeletePolicyDialog(
             }
         },
         confirmButton = {
-            TextButton(onClick = onConfirm, modifier = Modifier.testTag("btn_confirm_delete_policy")) {
-                Text(stringResource(R.string.action_delete_policy))
+            Box(modifier = Modifier.semantics { testTagsAsResourceId = true }) {
+                TextButton(
+                    onClick = onConfirm,
+                    modifier = Modifier.heightIn(min = 48.dp).testTag("btn_confirm_delete_policy"),
+                ) {
+                    Text(stringResource(R.string.action_delete_policy))
+                }
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) }
+            Box(modifier = Modifier.semantics { testTagsAsResourceId = true }) {
+                TextButton(onClick = onDismiss, modifier = Modifier.heightIn(min = 48.dp)) {
+                    Text(stringResource(R.string.action_cancel))
+                }
+            }
         },
     )
 }
@@ -324,7 +351,10 @@ private fun PolicyCategoryChips(
     selected: PolicyCategory,
     onSelect: (PolicyCategory) -> Unit,
 ) {
-    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    Row(
+        modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
         for (cat in PolicyCategory.entries) {
             FilterChip(
                 selected = cat == selected,

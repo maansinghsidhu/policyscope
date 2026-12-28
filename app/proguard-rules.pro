@@ -32,7 +32,7 @@
 
 # Firebase AI Logic & Auth & Firestore
 -keepattributes Signature
--keepclassmembers class com.google.firebase.ai.** { *; }
+-keep class com.google.firebase.ai.** { *; }
 -keep class com.google.firebase.auth.** { *; }
 -keep class com.google.firebase.firestore.** { *; }
 

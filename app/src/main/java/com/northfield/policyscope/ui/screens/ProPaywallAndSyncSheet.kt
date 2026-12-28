@@ -94,6 +94,12 @@ fun ProPaywallAndSyncSheet(
                 checked = debugProPreviewEnabled,
                 onCheckedChange = onToggleProPreview,
             )
+            OutlinedButton(
+                onClick = onDismiss,
+                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("btn_close_pro_sheet"),
+            ) {
+                Text(stringResource(R.string.action_close))
+            }
             Spacer(modifier = Modifier.height(16.dp))
         }
     }
@@ -226,7 +232,7 @@ private fun SkuPlanCard(
                 Text(
                     text = badge,
                     style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.primary,
+                    color = MaterialTheme.colorScheme.onPrimaryContainer,
                 )
             }
         }

@@ -79,9 +79,9 @@ fun PolicyScopeRootScreen(
     var showProSheet by rememberSaveable { mutableStateOf(false) }
     var showSettingsDialog by rememberSaveable { mutableStateOf(false) }
 
-    LaunchedEffect(state.aiStatusMessage) {
+    LaunchedEffect(state.aiStatusMessage, showEditorSheet) {
         val msg = state.aiStatusMessage
-        if (!msg.isNullOrBlank()) {
+        if (!msg.isNullOrBlank() && !showEditorSheet) {
             snackbarHostState.showSnackbar(msg)
             viewModel.clearStatusMessages()
         }

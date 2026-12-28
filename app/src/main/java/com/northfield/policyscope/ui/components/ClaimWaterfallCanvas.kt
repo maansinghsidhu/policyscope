@@ -1,11 +1,16 @@
+@file:OptIn(ExperimentalLayoutApi::class)
+
 package com.northfield.policyscope.ui.components
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -40,6 +45,8 @@ import com.northfield.policyscope.domain.engine.PolicyComparisonEngine
 import com.northfield.policyscope.domain.model.ClaimWaterfallResult
 import com.northfield.policyscope.ui.theme.TabularHeroMetricStyle
 import com.northfield.policyscope.ui.theme.TabularMetricStyle
+import com.northfield.policyscope.ui.theme.WarningAmber
+import com.northfield.policyscope.ui.theme.WarningAmberLight
 import kotlin.math.roundToInt
 
 @Composable
@@ -53,7 +60,7 @@ fun ClaimWaterfallCanvasCard(
     val haptics = LocalHapticFeedback.current
     var lastDetent by remember { mutableIntStateOf((grossLossUsd / 5_000.0).roundToInt()) }
     val colorDeductible = MaterialTheme.colorScheme.error
-    val colorHaircut = Color(0xFFD97706)
+    val colorHaircut = if (isSystemInDarkTheme()) WarningAmberLight else WarningAmber
     val colorPayout = MaterialTheme.colorScheme.primary
     val sliderDescription = stringResource(R.string.label_gross_loss)
 
@@ -169,19 +176,20 @@ private fun WaterfallPolicyRow(
             colorPayout = colorPayout,
         )
         Spacer(modifier = Modifier.height(4.dp))
-        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(
                 text = "${stringResource(R.string.label_deductible)}: " +
                     PolicyComparisonEngine.formatCurrency(result.appliedDeductibleUsd),
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.weight(1f),
             )
             Text(
                 text = "${stringResource(R.string.label_carrier_payout)}: " +
                     PolicyComparisonEngine.formatCurrency(result.netCarrierPayoutUsd),
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.testTag("txt_payout_$tagPrefix"),
+                modifier = Modifier.weight(1f).testTag("txt_payout_$tagPrefix"),
             )
         }
     }
@@ -251,7 +259,11 @@ private fun WaterfallLegendRow(
     colorHaircut: Color,
     colorPayout: Color,
 ) {
-    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+    FlowRow(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(14.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
         LegendChip(color = colorDeductible, label = stringResource(R.string.label_deductible))
         LegendChip(color = colorHaircut, label = stringResource(R.string.label_acv_haircut))
         LegendChip(color = colorPayout, label = stringResource(R.string.label_carrier_payout))

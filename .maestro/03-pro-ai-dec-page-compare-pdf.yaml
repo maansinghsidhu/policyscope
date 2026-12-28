@@ -1,0 +1,68 @@
+appId: com.northfield.policyscope
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: "btn_pro_upgrade"
+    timeout: 15000
+- tapOn:
+    id: "btn_pro_upgrade"
+- scrollUntilVisible:
+    element:
+      id: "switch_pro_preview"
+    direction: DOWN
+    timeout: 10000
+- tapOn:
+    id: "switch_pro_preview"
+- scrollUntilVisible:
+    element:
+      id: "badge_pro_active"
+    direction: UP
+    timeout: 10000
+- scrollUntilVisible:
+    element:
+      id: "btn_close_pro_sheet"
+    direction: DOWN
+    timeout: 10000
+- tapOn:
+    id: "btn_close_pro_sheet"
+- extendedWaitUntil:
+    visible:
+      id: "picker_policy_c"
+    timeout: 10000
+- tapOn:
+    id: "btn_ai_extract"
+- extendedWaitUntil:
+    visible:
+      id: "input_ai_dec_text"
+    timeout: 10000
+- tapOn:
+    id: "input_ai_dec_text"
+- inputText: "Travelers HO-3 Dwelling 500000 Flat 1000 RCV Water Backup"
+- hideKeyboard
+- tapOn:
+    id: "btn_run_ai_extract"
+- extendedWaitUntil:
+    visible:
+      id: "txt_ai_status"
+    timeout: 10000
+- scrollUntilVisible:
+    element:
+      id: "btn_close_editor"
+    direction: DOWN
+    timeout: 10000
+- tapOn:
+    id: "btn_close_editor"
+- tapOn:
+    id: "tab_checklist"
+- extendedWaitUntil:
+    visible:
+      id: "btn_export_broker_pdf"
+    timeout: 10000
+- scrollUntilVisible:
+    element:
+      id: "section_pro_insights"
+    direction: DOWN
+    timeout: 10000
+- takeScreenshot: "03-pro-ai-dec-page-compare-pdf"
