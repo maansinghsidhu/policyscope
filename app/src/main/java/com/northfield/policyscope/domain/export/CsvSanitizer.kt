@@ -2,6 +2,7 @@ package com.northfield.policyscope.domain.export
 
 import com.northfield.policyscope.domain.model.CoverageMatrixRow
 import com.northfield.policyscope.domain.model.PolicyProfile
+import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 
 object CsvSanitizer {

@@ -144,9 +144,16 @@ class PolicyAiExtractor(
         val text = rawText.lowercase()
         val hasFlat = text.contains("flat") || text.contains("rcv") || text.contains("replacement cost")
         val hasWater = text.contains("water backup") && !text.contains("excluded")
-        val dwellingVal = extractDwellingValue(text)
-        val windPct = extractWindPercent(text, hasFlat)
-        val dto = buildOfflineDto(uri, text, hasFlat, hasWater, dwellingVal, windPct)
+        val dto = buildOfflineDto(
+            OfflineParseSignals(
+                uri = uri,
+                text = text,
+                hasFlat = hasFlat,
+                hasWater = hasWater,
+                dwellingVal = extractDwellingValue(text),
+                windPct = extractWindPercent(text, hasFlat),
+            ),
+        )
 
         return AiExtractionOutcome(
             policy = dtoToProfile(dto),
@@ -155,21 +162,28 @@ class PolicyAiExtractor(
         )
     }
 
-    private fun buildOfflineDto(
-        uri: Uri?,
-        text: String,
-        hasFlat: Boolean,
-        hasWater: Boolean,
-        dwellingVal: Double,
-        windPct: Double,
-    ): ExtractedDeclarationJson {
+    private data class OfflineParseSignals(
+        val uri: Uri?,
+        val text: String,
+        val hasFlat: Boolean,
+        val hasWater: Boolean,
+        val dwellingVal: Double,
+        val windPct: Double,
+    )
+
+    private fun buildOfflineDto(signals: OfflineParseSignals): ExtractedDeclarationJson {
+        val hasFlat = signals.hasFlat
+        val hasWater = signals.hasWater
+        val dwellingVal = signals.dwellingVal
+        val windPct = signals.windPct
+        val text = signals.text
         val summary = if (hasFlat) {
             "RCV roof settlement + $1,000 flat deductible + $10k Water Backup endorsement detected."
         } else {
             "Detected $windPct% wind/hail deductible, ACV roof depreciation, and missing Water Backup."
         }
         return ExtractedDeclarationJson(
-            carrierName = detectCarrierName(text, uri),
+            carrierName = detectCarrierName(text, signals.uri),
             policyNumber = "DEC-${(1000..9999).random()}",
             category = if (text.contains("auto") || text.contains("collision")) "AUTO" else "HOMEOWNERS",
             annualPremiumUsd = if (hasFlat) 2420.0 else 1980.0,

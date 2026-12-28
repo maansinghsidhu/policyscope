@@ -10,11 +10,11 @@ import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.GoogleAuthProvider
 import com.google.firebase.firestore.FirebaseFirestore
 import com.northfield.policyscope.BuildConfig
-import com.northfield.policyscope.R
 import com.northfield.policyscope.domain.model.PolicyProfile
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.tasks.await
 import kotlinx.coroutines.withContext
+import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 
 sealed class CloudSyncResult {

@@ -7,6 +7,7 @@ import com.northfield.policyscope.domain.model.PolicyCategory
 import com.northfield.policyscope.domain.model.PolicyProfile
 import com.northfield.policyscope.domain.model.RenewalRecord
 import com.northfield.policyscope.domain.model.RoofSettlement
+import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 
 @Entity(tableName = "policies")
