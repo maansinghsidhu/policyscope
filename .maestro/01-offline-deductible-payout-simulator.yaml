@@ -1,0 +1,33 @@
+appId: com.northfield.policyscope
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: "picker_policy_a"
+    timeout: 15000
+- assertVisible:
+    id: "picker_policy_b"
+- tapOn:
+    id: "tab_simulator"
+- extendedWaitUntil:
+    visible:
+      id: "slider_claim_loss"
+    timeout: 10000
+- assertVisible:
+    id: "canvas_waterfall_a"
+- assertVisible:
+    id: "canvas_waterfall_b"
+- assertVisible:
+    id: "txt_oop_a"
+- assertVisible:
+    id: "txt_oop_b"
+- tapOn:
+    id: "chip_scenario_water_backup"
+- assertVisible:
+    id: "txt_payout_a"
+- tapOn:
+    id: "chip_scenario_roof_hail"
+- assertVisible:
+    id: "txt_simulated_loss_value"
+- takeScreenshot: "01-offline-deductible-payout-simulator"

@@ -1,0 +1,33 @@
+appId: com.northfield.policyscope
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: "matrix_row_annual_premium"
+    timeout: 15000
+- scrollUntilVisible:
+    element:
+      id: "matrix_row_water_backup"
+    direction: DOWN
+    timeout: 10000
+- assertVisible:
+    id: "matrix_row_roof_settlement"
+- tapOn:
+    id: "tab_checklist"
+- extendedWaitUntil:
+    visible:
+      id: "btn_export_csv"
+    timeout: 10000
+- assertVisible:
+    id: "btn_share_checklist"
+- assertVisible:
+    id: "gap_item_beacon_ho3_pct_deductible"
+- tapOn:
+    id: "gap_item_beacon_ho3_pct_deductible"
+- scrollUntilVisible:
+    element:
+      id: "banner_pro_locked"
+    direction: DOWN
+    timeout: 10000
+- takeScreenshot: "02-two-policy-gap-matrix-check"

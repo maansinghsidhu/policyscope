@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -24,6 +25,7 @@ import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -63,10 +65,11 @@ fun ProPaywallAndSyncSheet(
                 .fillMaxWidth()
                 .semantics { testTagsAsResourceId = true }
                 .verticalScroll(rememberScrollState())
+                .navigationBarsPadding()
                 .padding(horizontal = 20.dp, vertical = 8.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            PaywallHeader(isProActive = isProActive)
+            PaywallHeader(isProActive = isProActive, onDismiss = onDismiss)
             ProFeatureBullets()
             SkuPlanList(billingState = billingState, activity = activity, onPurchaseSku = onPurchaseSku)
             OutlinedButton(
@@ -100,20 +103,33 @@ fun ProPaywallAndSyncSheet(
 }
 
 @Composable
-private fun PaywallHeader(isProActive: Boolean) {
+private fun PaywallHeader(
+    isProActive: Boolean,
+    onDismiss: () -> Unit,
+) {
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(text = stringResource(R.string.paywall_title), style = MaterialTheme.typography.headlineSmall)
+        Text(
+            text = stringResource(R.string.paywall_title),
+            style = MaterialTheme.typography.headlineSmall,
+            modifier = Modifier.weight(1f),
+        )
         if (isProActive) {
             Text(
                 text = stringResource(R.string.pro_active_badge),
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.tertiary,
-                modifier = Modifier.testTag("badge_pro_active"),
+                modifier = Modifier.padding(end = 8.dp).testTag("badge_pro_active"),
             )
+        }
+        TextButton(
+            onClick = onDismiss,
+            modifier = Modifier.heightIn(min = 48.dp).testTag("btn_close_pro_sheet"),
+        ) {
+            Text(stringResource(R.string.action_close))
         }
     }
     Text(
@@ -226,7 +242,7 @@ private fun SkuPlanCard(
                 Text(
                     text = badge,
                     style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.primary,
+                    color = MaterialTheme.colorScheme.onPrimaryContainer,
                 )
             }
         }
