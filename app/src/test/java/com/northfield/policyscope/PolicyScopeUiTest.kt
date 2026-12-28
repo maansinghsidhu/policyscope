@@ -80,9 +80,10 @@ class PolicyScopeUiTest {
             composeRule.onAllNodesWithTag("switch_pro_preview").fetchSemanticsNodes().isNotEmpty()
         }
         composeRule.onNodeWithTag("switch_pro_preview").performScrollTo().performClick()
+        composeRule.waitForIdle()
         composeRule.waitUntil(timeoutMillis = 5_000) {
             composeRule.onAllNodesWithTag("badge_pro_active").fetchSemanticsNodes().isNotEmpty()
         }
-        composeRule.onNodeWithTag("badge_pro_active").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithTag("badge_pro_active").assertIsDisplayed()
     }
 }

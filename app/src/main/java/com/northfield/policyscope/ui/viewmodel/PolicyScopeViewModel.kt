@@ -48,6 +48,7 @@ data class TransientUiState(
     val isLoading: Boolean = true,
     val isAiExtracting: Boolean = false,
     val isSyncingCloud: Boolean = false,
+    val proPreviewOverride: Boolean? = null,
     val aiStatusMessage: String? = null,
     val syncStatusMessage: String? = null,
     val pendingSharedUri: Uri? = null,
@@ -174,6 +175,7 @@ class PolicyScopeViewModel @JvmOverloads constructor(
     }
 
     fun setDebugProPreview(enabled: Boolean) {
+        transientState.update { it.copy(proPreviewOverride = enabled) }
         viewModelScope.launch {
             prefsRepo.setDebugProPreviewEnabled(enabled)
         }
@@ -361,7 +363,8 @@ class PolicyScopeViewModel @JvmOverloads constructor(
         billing: BillingUiState,
         transient: TransientUiState,
     ): PolicyScopeUiState {
-        val isPro = billing.hasActivePlayEntitlement || prefs.debugProPreviewEnabled
+        val proPreview = transient.proPreviewOverride ?: prefs.debugProPreviewEnabled
+        val isPro = billing.hasActivePlayEntitlement || proPreview
         val polA = policies.find { it.id == prefs.selectedPolicyAId } ?: policies.firstOrNull()
         val polB = policies.find { it.id == prefs.selectedPolicyBId }
             ?: policies.getOrNull(1)
@@ -410,7 +413,7 @@ class PolicyScopeViewModel @JvmOverloads constructor(
             bundleAnalysis = bundle,
             checkedGapIds = prefs.checkedGapIds,
             isProActive = isPro,
-            debugProPreviewEnabled = prefs.debugProPreviewEnabled,
+            debugProPreviewEnabled = proPreview,
             dynamicColorEnabled = prefs.dynamicColorEnabled,
             billingState = billing,
             signedInEmail = email,
