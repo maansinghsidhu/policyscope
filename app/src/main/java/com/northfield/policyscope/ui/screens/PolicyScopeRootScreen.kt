@@ -402,69 +402,72 @@ private fun WorkspaceBody(
     onAddFirstPolicy: () -> Unit,
     onRetry: () -> Unit,
 ) {
-    if (state.isLoading) {
-        Box(modifier = Modifier.fillMaxSize().padding(innerPadding), contentAlignment = Alignment.Center) {
-            CircularProgressIndicator()
-        }
-        return
-    }
-    if (state.errorMessage != null) {
-        ErrorRetryView(message = state.errorMessage, innerPadding = innerPadding, onRetry = onRetry)
-        return
-    }
     val policyA = state.policyA
     val policyB = state.policyB
-    if (policyA == null || policyB == null) {
-        EmptyPoliciesView(innerPadding = innerPadding, onAddFirstPolicy = onAddFirstPolicy)
-        return
-    }
-    LazyColumn(
-        modifier = Modifier.fillMaxSize().padding(innerPadding).testTag("workspace_scroll_list"),
-        contentPadding = PaddingValues(16.dp),
-        verticalArrangement = Arrangement.spacedBy(14.dp),
-    ) {
-        item { ScenarioChipStrip(selectedScenario = state.selectedScenario, onSelectScenario = onSelectScenario) }
-        when (activeTab) {
-            WorkspaceTab.MATRIX -> item {
-                MatrixGridComparatorCard(
-                    policies = state.policies,
-                    policyA = policyA,
-                    policyB = policyB,
-                    policyC = state.policyC,
-                    isProActive = state.isProActive,
-                    rows = state.matrixRows,
-                    onSelectSlot = onSelectSlot,
-                    onEditPolicy = onEditPolicy,
-                    onUpgradePro = onOpenPro,
-                )
-            }
-            WorkspaceTab.SIMULATOR -> {
-                val wfA = state.waterfallA
-                val wfB = state.waterfallB
-                if (wfA != null && wfB != null) {
-                    item {
-                        ClaimWaterfallCanvasCard(
-                            waterfallA = wfA,
-                            waterfallB = wfB,
-                            grossLossUsd = state.simulatedLossUsd,
-                            onLossChange = onLossChange,
-                        )
+    when {
+        state.isLoading -> Box(
+            modifier = Modifier.fillMaxSize().padding(innerPadding),
+            contentAlignment = Alignment.Center,
+        ) {
+            CircularProgressIndicator()
+        }
+        state.errorMessage != null -> ErrorRetryView(
+            message = state.errorMessage,
+            innerPadding = innerPadding,
+            onRetry = onRetry,
+        )
+        policyA == null || policyB == null -> EmptyPoliciesView(
+            innerPadding = innerPadding,
+            onAddFirstPolicy = onAddFirstPolicy,
+        )
+        else -> LazyColumn(
+            modifier = Modifier.fillMaxSize().padding(innerPadding).testTag("workspace_scroll_list"),
+            contentPadding = PaddingValues(16.dp),
+            verticalArrangement = Arrangement.spacedBy(14.dp),
+        ) {
+            item { ScenarioChipStrip(selectedScenario = state.selectedScenario, onSelectScenario = onSelectScenario) }
+            when (activeTab) {
+                WorkspaceTab.MATRIX -> item {
+                    MatrixGridComparatorCard(
+                        policies = state.policies,
+                        policyA = policyA,
+                        policyB = policyB,
+                        policyC = state.policyC,
+                        isProActive = state.isProActive,
+                        rows = state.matrixRows,
+                        onSelectSlot = onSelectSlot,
+                        onEditPolicy = onEditPolicy,
+                        onUpgradePro = onOpenPro,
+                    )
+                }
+                WorkspaceTab.SIMULATOR -> {
+                    val wfA = state.waterfallA
+                    val wfB = state.waterfallB
+                    if (wfA != null && wfB != null) {
+                        item {
+                            ClaimWaterfallCanvasCard(
+                                waterfallA = wfA,
+                                waterfallB = wfB,
+                                grossLossUsd = state.simulatedLossUsd,
+                                onLossChange = onLossChange,
+                            )
+                        }
                     }
                 }
-            }
-            WorkspaceTab.CHECKLIST -> item {
-                GapAlertChecklistSection(
-                    gaps = state.gapFlags,
-                    checkedGapIds = state.checkedGapIds,
-                    bundleAnalysis = state.bundleAnalysis,
-                    policies = state.policies,
-                    isProActive = state.isProActive,
-                    onToggleGap = onToggleGap,
-                    onExportCsv = onExportCsv,
-                    onShareChecklist = onShareChecklist,
-                    onExportBrokerPdf = onExportBrokerPdf,
-                    onOpenProPaywall = onOpenPro,
-                )
+                WorkspaceTab.CHECKLIST -> item {
+                    GapAlertChecklistSection(
+                        gaps = state.gapFlags,
+                        checkedGapIds = state.checkedGapIds,
+                        bundleAnalysis = state.bundleAnalysis,
+                        policies = state.policies,
+                        isProActive = state.isProActive,
+                        onToggleGap = onToggleGap,
+                        onExportCsv = onExportCsv,
+                        onShareChecklist = onShareChecklist,
+                        onExportBrokerPdf = onExportBrokerPdf,
+                        onOpenProPaywall = onOpenPro,
+                    )
+                }
             }
         }
     }

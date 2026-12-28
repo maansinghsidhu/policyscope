@@ -31,7 +31,11 @@ class PolicyRepository(
             if (dao.countPolicies() == 0) {
                 val now = System.currentTimeMillis()
                 val today = LocalDate.now()
-                val seeds = buildStarterPolicies(today, now)
+                val seeds = listOf(
+                    beaconSeed(today, now + 3L),
+                    harborShieldSeed(today, now + 2L),
+                    apexAutoSeed(today, now + 1L),
+                )
                 dao.upsertPolicies(seeds.map(PolicyEntityMapper::toEntity))
                 refreshWidgetSafe()
             }
@@ -46,14 +50,6 @@ class PolicyRepository(
         }
     }
 
-    suspend fun savePoliciesBatch(policies: List<PolicyProfile>) {
-        withContext(Dispatchers.IO) {
-            val now = System.currentTimeMillis()
-            dao.upsertPolicies(policies.map { PolicyEntityMapper.toEntity(it.copy(updatedAtEpochMs = now)) })
-            refreshWidgetSafe()
-        }
-    }
-
     suspend fun deletePolicy(policyId: String) {
         withContext(Dispatchers.IO) {
             dao.deletePolicyById(policyId)
@@ -61,126 +57,129 @@ class PolicyRepository(
         }
     }
 
-    suspend fun getPoliciesSnapshot(): List<PolicyProfile> =
-        withContext(Dispatchers.IO) {
-            dao.getAllPolicies().map(PolicyEntityMapper::toDomain)
-        }
-
     private suspend fun refreshWidgetSafe() {
         runCatching {
             PolicyWatchGlanceWidget().updateAll(context.applicationContext)
         }
     }
 
-    private fun buildStarterPolicies(
+    private fun beaconSeed(
         today: LocalDate,
-        now: Long,
-    ): List<PolicyProfile> =
-        listOf(
-            PolicyProfile(
-                id = "beacon_ho3",
-                carrierName = "Beacon Mutual HO-3",
-                policyNumber = "BM-884210",
-                category = PolicyCategory.HOMEOWNERS,
-                annualPremiumUsd = 1_940.0,
-                renewalEpochDay = today.plusDays(42).toEpochDay(),
-                dwellingCoverageAUsd = 420_000.0,
-                otherStructuresBUsd = 42_000.0,
-                personalPropertyCUsd = 210_000.0,
-                lossOfUseDUsd = 84_000.0,
-                liabilityCoverageEUsd = 300_000.0,
-                medicalPaymentsFUsd = 5_000.0,
-                deductibleType = DeductibleType.PERCENTAGE_DWELLING,
-                flatDeductibleUsd = 2_500.0,
-                windHailPercent = 2.0,
-                roofSettlement = RoofSettlement.ACV_SCHEDULE,
-                roofAgeYears = 12,
-                jewelrySubLimitUsd = 1_500.0,
-                electronicsSubLimitUsd = 2_500.0,
-                waterBackupSubLimitUsd = 0.0,
-                ordinanceOrLawPercent = 10.0,
-                autoCompDeductibleUsd = 500.0,
-                autoCollisionDeductibleUsd = 1_000.0,
-                uninsuredMotoristLimitUsd = 50_000.0,
-                hasGapLoanCoverage = false,
-                hasEquipmentBreakdown = false,
-                notes = "2% wind/hail deductible + ACV roof schedule; no Water Backup rider.",
-                renewalHistory = listOf(
-                    RenewalRecord(2024, 1_580.0),
-                    RenewalRecord(2025, 1_760.0),
-                    RenewalRecord(2026, 1_940.0),
-                ),
-                updatedAtEpochMs = now + 3L,
+        updatedAt: Long,
+    ): PolicyProfile =
+        PolicyProfile(
+            id = "beacon_ho3",
+            carrierName = "Beacon Mutual HO-3",
+            policyNumber = "BM-884210",
+            category = PolicyCategory.HOMEOWNERS,
+            annualPremiumUsd = 1_940.0,
+            renewalEpochDay = today.plusDays(42).toEpochDay(),
+            dwellingCoverageAUsd = 420_000.0,
+            otherStructuresBUsd = 42_000.0,
+            personalPropertyCUsd = 210_000.0,
+            lossOfUseDUsd = 84_000.0,
+            liabilityCoverageEUsd = 300_000.0,
+            medicalPaymentsFUsd = 5_000.0,
+            deductibleType = DeductibleType.PERCENTAGE_DWELLING,
+            flatDeductibleUsd = 2_500.0,
+            windHailPercent = 2.0,
+            roofSettlement = RoofSettlement.ACV_SCHEDULE,
+            roofAgeYears = 12,
+            jewelrySubLimitUsd = 1_500.0,
+            electronicsSubLimitUsd = 2_500.0,
+            waterBackupSubLimitUsd = 0.0,
+            ordinanceOrLawPercent = 10.0,
+            autoCompDeductibleUsd = 500.0,
+            autoCollisionDeductibleUsd = 1_000.0,
+            uninsuredMotoristLimitUsd = 50_000.0,
+            hasGapLoanCoverage = false,
+            hasEquipmentBreakdown = false,
+            notes = "2% wind/hail deductible + ACV roof schedule; no Water Backup rider.",
+            renewalHistory = listOf(
+                RenewalRecord(2024, 1_580.0),
+                RenewalRecord(2025, 1_760.0),
+                RenewalRecord(2026, 1_940.0),
             ),
-            PolicyProfile(
-                id = "harborshield_ho3",
-                carrierName = "HarborShield Premier",
-                policyNumber = "HS-409112",
-                category = PolicyCategory.HOMEOWNERS,
-                annualPremiumUsd = 2_290.0,
-                renewalEpochDay = today.plusDays(88).toEpochDay(),
-                dwellingCoverageAUsd = 440_000.0,
-                otherStructuresBUsd = 44_000.0,
-                personalPropertyCUsd = 264_000.0,
-                lossOfUseDUsd = 110_000.0,
-                liabilityCoverageEUsd = 500_000.0,
-                medicalPaymentsFUsd = 10_000.0,
-                deductibleType = DeductibleType.FLAT_DOLLAR,
-                flatDeductibleUsd = 1_000.0,
-                windHailPercent = 0.0,
-                roofSettlement = RoofSettlement.RCV,
-                roofAgeYears = 12,
-                jewelrySubLimitUsd = 5_000.0,
-                electronicsSubLimitUsd = 10_000.0,
-                waterBackupSubLimitUsd = 15_000.0,
-                ordinanceOrLawPercent = 25.0,
-                autoCompDeductibleUsd = 500.0,
-                autoCollisionDeductibleUsd = 500.0,
-                uninsuredMotoristLimitUsd = 250_000.0,
-                hasGapLoanCoverage = true,
-                hasEquipmentBreakdown = true,
-                notes = "Full RCV roof, $1k flat deductible, $15k Water Backup + 25% Ordinance.",
-                renewalHistory = listOf(
-                    RenewalRecord(2024, 2_010.0),
-                    RenewalRecord(2025, 2_140.0),
-                    RenewalRecord(2026, 2_290.0),
-                ),
-                updatedAtEpochMs = now + 2L,
+            updatedAtEpochMs = updatedAt,
+        )
+
+    private fun harborShieldSeed(
+        today: LocalDate,
+        updatedAt: Long,
+    ): PolicyProfile =
+        PolicyProfile(
+            id = "harborshield_ho3",
+            carrierName = "HarborShield Premier",
+            policyNumber = "HS-409112",
+            category = PolicyCategory.HOMEOWNERS,
+            annualPremiumUsd = 2_290.0,
+            renewalEpochDay = today.plusDays(88).toEpochDay(),
+            dwellingCoverageAUsd = 440_000.0,
+            otherStructuresBUsd = 44_000.0,
+            personalPropertyCUsd = 264_000.0,
+            lossOfUseDUsd = 110_000.0,
+            liabilityCoverageEUsd = 500_000.0,
+            medicalPaymentsFUsd = 10_000.0,
+            deductibleType = DeductibleType.FLAT_DOLLAR,
+            flatDeductibleUsd = 1_000.0,
+            windHailPercent = 0.0,
+            roofSettlement = RoofSettlement.RCV,
+            roofAgeYears = 12,
+            jewelrySubLimitUsd = 5_000.0,
+            electronicsSubLimitUsd = 10_000.0,
+            waterBackupSubLimitUsd = 15_000.0,
+            ordinanceOrLawPercent = 25.0,
+            autoCompDeductibleUsd = 500.0,
+            autoCollisionDeductibleUsd = 500.0,
+            uninsuredMotoristLimitUsd = 250_000.0,
+            hasGapLoanCoverage = true,
+            hasEquipmentBreakdown = true,
+            notes = "Full RCV roof, $1k flat deductible, $15k Water Backup + 25% Ordinance.",
+            renewalHistory = listOf(
+                RenewalRecord(2024, 2_010.0),
+                RenewalRecord(2025, 2_140.0),
+                RenewalRecord(2026, 2_290.0),
             ),
-            PolicyProfile(
-                id = "apex_auto",
-                carrierName = "Apex Auto Shield",
-                policyNumber = "AX-99104",
-                category = PolicyCategory.AUTO,
-                annualPremiumUsd = 1_460.0,
-                renewalEpochDay = today.plusDays(19).toEpochDay(),
-                dwellingCoverageAUsd = 38_000.0,
-                otherStructuresBUsd = 0.0,
-                personalPropertyCUsd = 5_000.0,
-                lossOfUseDUsd = 1_500.0,
-                liabilityCoverageEUsd = 250_000.0,
-                medicalPaymentsFUsd = 5_000.0,
-                deductibleType = DeductibleType.FLAT_DOLLAR,
-                flatDeductibleUsd = 500.0,
-                windHailPercent = 0.0,
-                roofSettlement = RoofSettlement.RCV,
-                roofAgeYears = 0,
-                jewelrySubLimitUsd = 0.0,
-                electronicsSubLimitUsd = 1_000.0,
-                waterBackupSubLimitUsd = 0.0,
-                ordinanceOrLawPercent = 0.0,
-                autoCompDeductibleUsd = 250.0,
-                autoCollisionDeductibleUsd = 500.0,
-                uninsuredMotoristLimitUsd = 100_000.0,
-                hasGapLoanCoverage = true,
-                hasEquipmentBreakdown = false,
-                notes = "Auto Comp $250 / Collision $500 + Loan GAP + $100k UM/UIM.",
-                renewalHistory = listOf(
-                    RenewalRecord(2024, 1_280.0),
-                    RenewalRecord(2025, 1_390.0),
-                    RenewalRecord(2026, 1_460.0),
-                ),
-                updatedAtEpochMs = now + 1L,
+            updatedAtEpochMs = updatedAt,
+        )
+
+    private fun apexAutoSeed(
+        today: LocalDate,
+        updatedAt: Long,
+    ): PolicyProfile =
+        PolicyProfile(
+            id = "apex_auto",
+            carrierName = "Apex Auto Shield",
+            policyNumber = "AX-99104",
+            category = PolicyCategory.AUTO,
+            annualPremiumUsd = 1_460.0,
+            renewalEpochDay = today.plusDays(19).toEpochDay(),
+            dwellingCoverageAUsd = 38_000.0,
+            otherStructuresBUsd = 0.0,
+            personalPropertyCUsd = 5_000.0,
+            lossOfUseDUsd = 1_500.0,
+            liabilityCoverageEUsd = 250_000.0,
+            medicalPaymentsFUsd = 5_000.0,
+            deductibleType = DeductibleType.FLAT_DOLLAR,
+            flatDeductibleUsd = 500.0,
+            windHailPercent = 0.0,
+            roofSettlement = RoofSettlement.RCV,
+            roofAgeYears = 0,
+            jewelrySubLimitUsd = 0.0,
+            electronicsSubLimitUsd = 1_000.0,
+            waterBackupSubLimitUsd = 0.0,
+            ordinanceOrLawPercent = 0.0,
+            autoCompDeductibleUsd = 250.0,
+            autoCollisionDeductibleUsd = 500.0,
+            uninsuredMotoristLimitUsd = 100_000.0,
+            hasGapLoanCoverage = true,
+            hasEquipmentBreakdown = false,
+            notes = "Auto Comp $250 / Collision $500 + Loan GAP + $100k UM/UIM.",
+            renewalHistory = listOf(
+                RenewalRecord(2024, 1_280.0),
+                RenewalRecord(2025, 1_390.0),
+                RenewalRecord(2026, 1_460.0),
             ),
+            updatedAtEpochMs = updatedAt,
         )
 }

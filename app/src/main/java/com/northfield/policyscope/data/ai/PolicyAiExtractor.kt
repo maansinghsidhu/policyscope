@@ -59,14 +59,15 @@ class PolicyAiExtractor(
         rawText: String = "",
     ): AiExtractionOutcome =
         withContext(Dispatchers.IO) {
-            val isFirebaseReady = runCatching { FirebaseApp.getApps(context).isNotEmpty() }.getOrDefault(false)
-            if (isFirebaseReady) {
-                val liveResult = runCatching { invokeGemini(uri, rawText) }.getOrNull()
-                if (liveResult != null) {
-                    return@withContext liveResult
-                }
+            val isFirebaseReady = runCatching {
+                FirebaseApp.getApps(context).isNotEmpty()
+            }.getOrDefault(false)
+            val cloudResult = if (isFirebaseReady) {
+                runCatching { invokeGemini(uri, rawText) }.getOrNull()
+            } else {
+                null
             }
-            extractDeterministicOffline(uri, rawText)
+            cloudResult ?: extractDeterministicOffline(uri, rawText)
         }
 
     private suspend fun invokeGemini(
@@ -75,61 +76,66 @@ class PolicyAiExtractor(
     ): AiExtractionOutcome? {
         val model = Firebase.ai.generativeModel(MODEL_NAME)
         val mimeType = uri?.let { context.contentResolver.getType(it) }.orEmpty()
-        val rawBytes =
-            uri?.let { targetUri ->
-                context.contentResolver.openInputStream(targetUri)?.use { stream ->
-                    val bytes = stream.readBytes()
-                    if (bytes.size <= MAX_INLINE_BYTES) bytes else null
+        val rawBytes = readUriBytesBounded(uri)
+        val bitmap = decodeImageBitmap(rawBytes, mimeType)
+        val promptText = buildExtractionPrompt(rawText)
+
+        val response = model.generateContent(
+            content {
+                if (bitmap != null) {
+                    image(bitmap)
+                } else if (rawBytes != null && mimeType == "application/pdf") {
+                    inlineData(rawBytes, "application/pdf")
                 }
-            }
-
-        val promptText =
-            buildString {
-                appendLine("Extract insurance declaration limits into strict JSON matching this schema:")
-                appendLine(
-                    "{carrierName, policyNumber, category(HOMEOWNERS|RENTERS|AUTO), annualPremiumUsd, " +
-                        "dwellingCoverageAUsd, otherStructuresBUsd, personalPropertyCUsd, lossOfUseDUsd, " +
-                        "liabilityCoverageEUsd, medicalPaymentsFUsd, deductibleType(FLAT_DOLLAR|PERCENTAGE_DWELLING), " +
-                        "flatDeductibleUsd, windHailPercent, roofSettlement(RCV|ACV_SCHEDULE), roofAgeYears, " +
-                        "jewelrySubLimitUsd, electronicsSubLimitUsd, waterBackupSubLimitUsd, " +
-                        "ordinanceOrLawPercent, exclusionSummary}.",
-                )
-                if (rawText.isNotBlank()) {
-                    appendLine("Declaration text:")
-                    appendLine(rawText.take(MAX_TEXT_CHARS))
-                }
-            }
-
-        val bitmap: Bitmap? =
-            if (rawBytes != null && mimeType.startsWith("image/")) {
-                BitmapFactory.decodeByteArray(rawBytes, 0, rawBytes.size)
-            } else {
-                null
-            }
-
-        val response =
-            model.generateContent(
-                content {
-                    if (bitmap != null) {
-                        image(bitmap)
-                    } else if (rawBytes != null && mimeType == "application/pdf") {
-                        inlineData(rawBytes, "application/pdf")
-                    }
-                    text(promptText)
-                },
-            )
-
-        val responseText = response.text ?: return null
-        val cleanedJson = extractJsonObject(responseText) ?: return null
-        val dto = runCatching { json.decodeFromString<ExtractedDeclarationJson>(cleanedJson) }.getOrNull()
-            ?: return null
-
-        return AiExtractionOutcome(
-            policy = dtoToProfile(dto),
-            exclusionSummary = dto.exclusionSummary,
-            usedCloudGemini = true,
+                text(promptText)
+            },
         )
+        val cleanedJson = response.text?.let(::extractJsonObject)
+        val dto = cleanedJson?.let {
+            runCatching { json.decodeFromString<ExtractedDeclarationJson>(it) }.getOrNull()
+        }
+        return dto?.let {
+            AiExtractionOutcome(
+                policy = dtoToProfile(it),
+                exclusionSummary = it.exclusionSummary,
+                usedCloudGemini = true,
+            )
+        }
     }
+
+    private fun readUriBytesBounded(uri: Uri?): ByteArray? =
+        uri?.let { target ->
+            context.contentResolver.openInputStream(target)?.use { stream ->
+                stream.readBytes().takeIf { it.size <= MAX_INLINE_BYTES }
+            }
+        }
+
+    private fun decodeImageBitmap(
+        rawBytes: ByteArray?,
+        mimeType: String,
+    ): Bitmap? =
+        if (rawBytes != null && mimeType.startsWith("image/")) {
+            BitmapFactory.decodeByteArray(rawBytes, 0, rawBytes.size)
+        } else {
+            null
+        }
+
+    private fun buildExtractionPrompt(rawText: String): String =
+        buildString {
+            appendLine("Extract insurance declaration limits into strict JSON matching this schema:")
+            appendLine(
+                "{carrierName, policyNumber, category(HOMEOWNERS|RENTERS|AUTO), annualPremiumUsd, " +
+                    "dwellingCoverageAUsd, otherStructuresBUsd, personalPropertyCUsd, lossOfUseDUsd, " +
+                    "liabilityCoverageEUsd, medicalPaymentsFUsd, deductibleType(FLAT_DOLLAR|PERCENTAGE_DWELLING), " +
+                    "flatDeductibleUsd, windHailPercent, roofSettlement(RCV|ACV_SCHEDULE), roofAgeYears, " +
+                    "jewelrySubLimitUsd, electronicsSubLimitUsd, waterBackupSubLimitUsd, " +
+                    "ordinanceOrLawPercent, exclusionSummary}.",
+            )
+            if (rawText.isNotBlank()) {
+                appendLine("Declaration text:")
+                appendLine(rawText.take(MAX_TEXT_CHARS))
+            }
+        }
 
     internal fun extractDeterministicOffline(
         uri: Uri?,
@@ -138,27 +144,32 @@ class PolicyAiExtractor(
         val text = rawText.lowercase()
         val hasFlat = text.contains("flat") || text.contains("rcv") || text.contains("replacement cost")
         val hasWater = text.contains("water backup") && !text.contains("excluded")
-        val parsedCarrier =
-            when {
-                text.contains("travelers") -> "Travelers Quote"
-                text.contains("chubb") -> "Chubb Masterpiece"
-                text.contains("state farm") -> "State Farm HO-3"
-                text.contains("progressive") -> "Progressive Home"
-                uri != null -> "Imported Dec PDF"
-                else -> "Keystone Underwriting Quote"
-            }
+        val dwellingVal = extractDwellingValue(text)
+        val windPct = extractWindPercent(text, hasFlat)
+        val dto = buildOfflineDto(uri, text, hasFlat, hasWater, dwellingVal, windPct)
 
-        val dwellingMatch = Regex("""(?:dwelling|coverage a)[^0-9]*([\d,]{5,9})""").find(text)
-        val dwellingVal = dwellingMatch?.groupValues?.getOrNull(1)
-            ?.replace(",", "")
-            ?.toDoubleOrNull()
-            ?: 440_000.0
+        return AiExtractionOutcome(
+            policy = dtoToProfile(dto),
+            exclusionSummary = dto.exclusionSummary,
+            usedCloudGemini = false,
+        )
+    }
 
-        val pctMatch = Regex("""(\d(?:\.\d)?)\s*%""").find(text)
-        val windPct = pctMatch?.groupValues?.getOrNull(1)?.toDoubleOrNull() ?: if (hasFlat) 0.0 else 2.0
-
-        val dto = ExtractedDeclarationJson(
-            carrierName = parsedCarrier,
+    private fun buildOfflineDto(
+        uri: Uri?,
+        text: String,
+        hasFlat: Boolean,
+        hasWater: Boolean,
+        dwellingVal: Double,
+        windPct: Double,
+    ): ExtractedDeclarationJson {
+        val summary = if (hasFlat) {
+            "RCV roof settlement + $1,000 flat deductible + $10k Water Backup endorsement detected."
+        } else {
+            "Detected $windPct% wind/hail deductible, ACV roof depreciation, and missing Water Backup."
+        }
+        return ExtractedDeclarationJson(
+            carrierName = detectCarrierName(text, uri),
             policyNumber = "DEC-${(1000..9999).random()}",
             category = if (text.contains("auto") || text.contains("collision")) "AUTO" else "HOMEOWNERS",
             annualPremiumUsd = if (hasFlat) 2420.0 else 1980.0,
@@ -177,17 +188,34 @@ class PolicyAiExtractor(
             electronicsSubLimitUsd = 5_000.0,
             waterBackupSubLimitUsd = if (hasWater || hasFlat) 10_000.0 else 0.0,
             ordinanceOrLawPercent = if (hasFlat) 25.0 else 10.0,
-            exclusionSummary = if (hasFlat) {
-                "RCV roof settlement + $1,000 flat deductible + $10k Water Backup endorsement detected."
-            } else {
-                "Detected ${windPct}% wind/hail deductible, ACV roof depreciation, and missing Water Backup."
-            },
+            exclusionSummary = summary,
         )
-        return AiExtractionOutcome(
-            policy = dtoToProfile(dto),
-            exclusionSummary = dto.exclusionSummary,
-            usedCloudGemini = false,
-        )
+    }
+
+    private fun detectCarrierName(
+        text: String,
+        uri: Uri?,
+    ): String =
+        when {
+            text.contains("travelers") -> "Travelers Quote"
+            text.contains("chubb") -> "Chubb Masterpiece"
+            text.contains("state farm") -> "State Farm HO-3"
+            text.contains("progressive") -> "Progressive Home"
+            uri != null -> "Imported Dec PDF"
+            else -> "Keystone Underwriting Quote"
+        }
+
+    private fun extractDwellingValue(text: String): Double {
+        val match = Regex("""(?:dwelling|coverage a)[^0-9]*([\d,]{5,9})""").find(text)
+        return match?.groupValues?.getOrNull(1)?.replace(",", "")?.toDoubleOrNull() ?: 440_000.0
+    }
+
+    private fun extractWindPercent(
+        text: String,
+        hasFlat: Boolean,
+    ): Double {
+        val match = Regex("""(\d(?:\.\d)?)\s*%""").find(text)
+        return match?.groupValues?.getOrNull(1)?.toDoubleOrNull() ?: if (hasFlat) 0.0 else 2.0
     }
 
     private fun dtoToProfile(dto: ExtractedDeclarationJson): PolicyProfile {

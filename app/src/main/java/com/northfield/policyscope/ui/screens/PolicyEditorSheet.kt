@@ -401,19 +401,13 @@ private fun buildSavedProfile(
     draft: PolicyFormDraft,
 ): PolicyProfile {
     val safeDwelling = (draft.dwellingCoverage.toDoubleOrNull() ?: 400_000.0).coerceAtLeast(1_000.0)
-    return PolicyProfile(
-        id = existing?.id ?: "pol_${UUID.randomUUID().toString().take(8)}",
+    val base = existing ?: defaultPolicyTemplate(safeDwelling)
+    return base.copy(
         carrierName = draft.carrierName.trim().ifBlank { "Custom Carrier" },
         policyNumber = draft.policyNumber.trim().ifBlank { "POL-2026" },
         category = draft.category,
         annualPremiumUsd = (draft.annualPremium.toDoubleOrNull() ?: 2_000.0).coerceAtLeast(0.0),
-        renewalEpochDay = existing?.renewalEpochDay ?: LocalDate.now().plusDays(60).toEpochDay(),
         dwellingCoverageAUsd = safeDwelling,
-        otherStructuresBUsd = existing?.otherStructuresBUsd ?: (safeDwelling * 0.10),
-        personalPropertyCUsd = existing?.personalPropertyCUsd ?: (safeDwelling * 0.50),
-        lossOfUseDUsd = existing?.lossOfUseDUsd ?: (safeDwelling * 0.20),
-        liabilityCoverageEUsd = existing?.liabilityCoverageEUsd ?: 300_000.0,
-        medicalPaymentsFUsd = existing?.medicalPaymentsFUsd ?: 5_000.0,
         deductibleType = if (draft.usePctDeductible) {
             DeductibleType.PERCENTAGE_DWELLING
         } else {
@@ -423,17 +417,37 @@ private fun buildSavedProfile(
         windHailPercent = (draft.windHailPercent.toDoubleOrNull() ?: 0.0).coerceIn(0.0, 15.0),
         roofSettlement = if (draft.useAcvRoof) RoofSettlement.ACV_SCHEDULE else RoofSettlement.RCV,
         roofAgeYears = (draft.roofAge.toIntOrNull() ?: 10).coerceIn(0, 60),
-        jewelrySubLimitUsd = existing?.jewelrySubLimitUsd ?: 1_500.0,
-        electronicsSubLimitUsd = existing?.electronicsSubLimitUsd ?: 2_500.0,
         waterBackupSubLimitUsd = (draft.waterBackup.toDoubleOrNull() ?: 0.0).coerceAtLeast(0.0),
-        ordinanceOrLawPercent = existing?.ordinanceOrLawPercent ?: 10.0,
-        autoCompDeductibleUsd = existing?.autoCompDeductibleUsd ?: 500.0,
-        autoCollisionDeductibleUsd = existing?.autoCollisionDeductibleUsd ?: 1_000.0,
-        uninsuredMotoristLimitUsd = existing?.uninsuredMotoristLimitUsd ?: 100_000.0,
-        hasGapLoanCoverage = existing?.hasGapLoanCoverage ?: false,
-        hasEquipmentBreakdown = existing?.hasEquipmentBreakdown ?: false,
-        notes = existing?.notes ?: "",
-        renewalHistory = existing?.renewalHistory ?: emptyList(),
         updatedAtEpochMs = System.currentTimeMillis(),
     )
 }
+
+private fun defaultPolicyTemplate(dwellingUsd: Double): PolicyProfile =
+    PolicyProfile(
+        id = "pol_${UUID.randomUUID().toString().take(8)}",
+        carrierName = "Custom Carrier",
+        policyNumber = "POL-2026",
+        category = PolicyCategory.HOMEOWNERS,
+        annualPremiumUsd = 2_000.0,
+        renewalEpochDay = LocalDate.now().plusDays(60).toEpochDay(),
+        dwellingCoverageAUsd = dwellingUsd,
+        otherStructuresBUsd = dwellingUsd * 0.10,
+        personalPropertyCUsd = dwellingUsd * 0.50,
+        lossOfUseDUsd = dwellingUsd * 0.20,
+        liabilityCoverageEUsd = 300_000.0,
+        medicalPaymentsFUsd = 5_000.0,
+        deductibleType = DeductibleType.FLAT_DOLLAR,
+        flatDeductibleUsd = 1_000.0,
+        windHailPercent = 0.0,
+        roofSettlement = RoofSettlement.RCV,
+        roofAgeYears = 10,
+        jewelrySubLimitUsd = 1_500.0,
+        electronicsSubLimitUsd = 2_500.0,
+        waterBackupSubLimitUsd = 0.0,
+        ordinanceOrLawPercent = 10.0,
+        autoCompDeductibleUsd = 500.0,
+        autoCollisionDeductibleUsd = 1_000.0,
+        uninsuredMotoristLimitUsd = 100_000.0,
+        hasGapLoanCoverage = false,
+        hasEquipmentBreakdown = false,
+    )

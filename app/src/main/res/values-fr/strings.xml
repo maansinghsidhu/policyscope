@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name" translatable="false">PolicyScope</string>
-    <string name="app_tagline">Page de Déclaration d'Assurance &amp; Matrice de Franchises Hors-Ligne</string>
+    <string name="app_tagline">Page de Déclaration d\'Assurance &amp; Matrice de Franchises Hors-Ligne</string>
     <string name="tab_matrix">Matrice</string>
     <string name="tab_simulator">Simulateur</string>
     <string name="tab_checklist">Check-list</string>
@@ -19,7 +19,7 @@
     <string name="action_share_checklist">Partager la check-list</string>
     <string name="action_ai_extract">Scanner la police (IA)</string>
     <string name="action_pick_photo">Choisir une photo de police</string>
-    <string name="action_extract_text">Lancer l'extracteur IA</string>
+    <string name="action_extract_text">Lancer l\'extracteur IA</string>
     <string name="action_restore_purchases">Restaurer les achats</string>
     <string name="action_sign_in_google">Se connecter avec Google</string>
     <string name="action_sync_now">Synchroniser le dossier</string>
@@ -35,10 +35,10 @@
     <string name="label_carrier_payout">Indemnisation assureur</string>
     <string name="label_deductible">Franchise</string>
     <string name="label_acv_haircut">Abattement ACV / Sous-limite</string>
-    <string name="label_waterfall_title">Cascade d'indemnisation &amp; franchise</string>
+    <string name="label_waterfall_title">Cascade d\'indemnisation &amp; franchise</string>
     <string name="label_waterfall_subtitle">Glissez le montant de la perte pour comparer votre reste à charge réel</string>
     <string name="scenario_roof_hail">Grêle sur le toit</string>
-    <string name="scenario_water_backup">Refoulement d'égout</string>
+    <string name="scenario_water_backup">Refoulement d\'égout</string>
     <string name="scenario_kitchen_fire">Incendie de cuisine</string>
     <string name="scenario_auto_collision">Collision auto</string>
     <string name="scenario_uninsured_motorist">Automobiliste non assuré</string>
@@ -46,12 +46,12 @@
     <string name="row_simulated_oop">Reste à charge simulé</string>
     <string name="row_dwelling_vehicle">Habitation (Cov A) / Véhicule</string>
     <string name="row_personal_property">Biens personnels (Cov C)</string>
-    <string name="row_loss_of_use">Perte d'usage (Cov D)</string>
+    <string name="row_loss_of_use">Perte d\'usage (Cov D)</string>
     <string name="row_liability">Responsabilité civile (Cov E)</string>
     <string name="row_medical_payments">Frais médicaux (Cov F)</string>
     <string name="row_wind_hail_deductible">Franchise vent / grêle</string>
-    <string name="row_roof_settlement">Règle d'indemnisation du toit</string>
-    <string name="row_water_backup">Garantie refoulement d'eau</string>
+    <string name="row_roof_settlement">Règle d\'indemnisation du toit</string>
+    <string name="row_water_backup">Garantie refoulement d\'eau</string>
     <string name="row_ordinance_law">Ordonnance &amp; loi</string>
     <string name="row_jewelry_sublimit">Sous-limite bijoux</string>
     <string name="row_electronics_sublimit">Sous-limite électronique</string>
@@ -63,26 +63,26 @@
     <string name="severity_optimal">Aligné</string>
     <string name="gap_pct_wind_hail">La franchise en pourcentage pour le vent/grêle augmente le reste à charge</string>
     <string name="gap_acv_roof">Le barème de toit ACV déduit la vétusté lors des sinistres grêle</string>
-    <string name="gap_water_backup">Aucune garantie refoulement d'eau ou d'égout détectée</string>
+    <string name="gap_water_backup">Aucune garantie refoulement d\'eau ou d\'égout détectée</string>
     <string name="gap_low_jewelry">Sous-limite bijoux inférieure au seuil standard de 2 500 $</string>
     <string name="gap_low_liability">Responsabilité civile personnelle sous le plancher recommandé de 300 000 $</string>
     <string name="gap_ordinance_law" formatted="false">Couverture de mise aux normes Ordonnance &amp; Loi inférieure à 10%</string>
     <string name="gap_auto_gap">Absence de couverture GAP sur la police auto</string>
     <string name="gap_low_um">Garantie automobiliste non assuré sous le plancher de 100 000 $</string>
     <string name="agent_q_pct_wind_hail">Demander le coût annuel pour convertir la franchise vent/grêle en forfait de 1 000 $.</string>
-    <string name="agent_q_acv_roof">Confirmer si la clause de toit peut passer d'une base ACV à une valeur à neuf (RCV).</string>
-    <string name="agent_q_water_backup">Ajouter au moins 10 000 $ de garantie refoulement d'eau et vérifier la pompe de cale.</string>
+    <string name="agent_q_acv_roof">Confirmer si la clause de toit peut passer d\'une base ACV à une valeur à neuf (RCV).</string>
+    <string name="agent_q_water_backup">Ajouter au moins 10 000 $ de garantie refoulement d\'eau et vérifier la pompe de cale.</string>
     <string name="agent_q_low_jewelry">Demander une extension de garantie pour les bijoux dépassant la sous-limite.</string>
     <string name="agent_q_low_liability">Demander à porter la responsabilité civile à 500 000 $ ou ajouter une police chapeau.</string>
-    <string name="agent_q_ordinance_law" formatted="false">Augmenter la couverture de mise aux normes Ordonnance &amp; Loi à 25% de l'Habitation A.</string>
+    <string name="agent_q_ordinance_law" formatted="false">Augmenter la couverture de mise aux normes Ordonnance &amp; Loi à 25% de l\'Habitation A.</string>
     <string name="agent_q_auto_gap">Ajouter une garantie GAP de prêt ou vérifier la valeur vénale du véhicule.</string>
-    <string name="agent_q_low_um">Augmenter la garantie automobiliste non assuré pour l'aligner sur les dommages corporels.</string>
-    <string name="section_gap_flags">Carences détectées &amp; questions pour l'agent</string>
+    <string name="agent_q_low_um">Augmenter la garantie automobiliste non assuré pour l\'aligner sur les dommages corporels.</string>
+    <string name="section_gap_flags">Carences détectées &amp; questions pour l\'agent</string>
     <string name="section_bundle_analyzer">Analyseur de pack Habitation + Auto (Pro)</string>
     <string name="section_renewal_creep">Hausse des primes pluriannuelles (Pro)</string>
     <string name="empty_policies_title">Aucune police chargée</string>
     <string name="empty_policies_body">Ajoutez deux pages de déclaration ou scannez un PDF pour comparer les franchises.</string>
-    <string name="editor_carrier_label">Nom de l'assureur</string>
+    <string name="editor_carrier_label">Nom de l\'assureur</string>
     <string name="editor_policy_number_label">Numéro de police</string>
     <string name="editor_category_label">Catégorie de police</string>
     <string name="editor_annual_premium_label">Prime annuelle (USD)</string>
@@ -90,8 +90,8 @@
     <string name="editor_flat_deductible_label">Franchise fixe (USD)</string>
     <string name="editor_wind_pct_label" formatted="false">Franchise vent / grêle (%)</string>
     <string name="editor_roof_age_label">Âge du toit (Années)</string>
-    <string name="editor_water_backup_label">Sous-limite refoulement d'eau (USD)</string>
-    <string name="editor_paste_dec_hint">Collez le texte de la police ou choisissez une photo/PDF pour l'IA</string>
+    <string name="editor_water_backup_label">Sous-limite refoulement d\'eau (USD)</string>
+    <string name="editor_paste_dec_hint">Collez le texte de la police ou choisissez une photo/PDF pour l\'IA</string>
     <string name="editor_toggle_pct_deductible">Franchise en pourcentage vent/grêle</string>
     <string name="editor_toggle_acv_roof">Barème de toit vétuste ACV</string>
     <string name="paywall_title">PolicyScope Pro</string>
@@ -105,11 +105,11 @@
     <string name="paywall_feature_pdf">Dossier PDF comparatif pour courtier</string>
     <string name="paywall_feature_sync">Synchronisation chiffrée du dossier familial entre appareils</string>
     <string name="pro_active_badge">PRO ACTIF</string>
-    <string name="pro_locked_banner">Débloquez Pro pour la matrice 3 assureurs, l'IA PDF et la synchronisation</string>
+    <string name="pro_locked_banner">Débloquez Pro pour la matrice 3 assureurs, l\'IA PDF et la synchronisation</string>
     <string name="settings_title">Paramètres &amp; Synchro</string>
     <string name="settings_dynamic_color">Couleurs dynamiques Material You</string>
-    <string name="settings_dynamic_color_desc">Utiliser la palette du fond d'écran au lieu du thème Swiss Cobalt</string>
-    <string name="settings_pro_preview">Déboguer / Tester l'aperçu Pro</string>
+    <string name="settings_dynamic_color_desc">Utiliser la palette du fond d\'écran au lieu du thème Swiss Cobalt</string>
+    <string name="settings_pro_preview">Déboguer / Tester l\'aperçu Pro</string>
     <string name="settings_pro_preview_desc">Tester toutes les fonctions Pro IA, matrice et PDF hors-ligne</string>
     <string name="settings_cloud_sync">Synchronisation cloud du dossier familial</string>
     <string name="settings_privacy_policy">Politique de confidentialité</string>

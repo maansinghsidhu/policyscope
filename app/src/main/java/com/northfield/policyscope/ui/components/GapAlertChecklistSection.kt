@@ -65,75 +65,87 @@ fun GapAlertChecklistSection(
         )
 
         for (flag in gaps) {
-            val isChecked = flag.id in checkedGapIds
-            val severityText = when (flag.severity) {
-                GapSeverity.CRITICAL -> stringResource(R.string.severity_critical)
-                GapSeverity.WARNING -> stringResource(R.string.severity_warning)
-                GapSeverity.OPTIMAL -> stringResource(R.string.severity_optimal)
-            }
-            val severityColor = when (flag.severity) {
-                GapSeverity.CRITICAL -> MaterialTheme.colorScheme.error
-                GapSeverity.WARNING -> MaterialTheme.colorScheme.secondary
-                GapSeverity.OPTIMAL -> MaterialTheme.colorScheme.tertiary
-            }
-
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .background(
-                        color = MaterialTheme.colorScheme.surfaceContainerLowest,
-                        shape = RoundedCornerShape(10.dp),
-                    )
-                    .border(
-                        width = 1.dp,
-                        color = MaterialTheme.colorScheme.outline,
-                        shape = RoundedCornerShape(10.dp),
-                    )
-                    .clickable { onToggleGap(flag.id) }
-                    .testTag("gap_item_${flag.id}")
-                    .padding(12.dp),
-                verticalAlignment = Alignment.Top,
-            ) {
-                Checkbox(
-                    checked = isChecked,
-                    onCheckedChange = { onToggleGap(flag.id) },
-                )
-                Column(modifier = Modifier.weight(1f)) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                    ) {
-                        Text(
-                            text = "${flag.carrierName} · $severityText",
-                            style = MaterialTheme.typography.labelMedium,
-                            color = severityColor,
-                        )
-                        Text(
-                            text = PolicyComparisonEngine.formatCurrency(flag.estimatedRiskUsd),
-                            style = TabularMetricStyle,
-                            color = severityColor,
-                        )
-                    }
-                    Spacer(modifier = Modifier.height(4.dp))
-                    Text(
-                        text = stringResource(gapTitleRes(flag.code)),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurface,
-                    )
-                    Spacer(modifier = Modifier.height(2.dp))
-                    Text(
-                        text = stringResource(agentQuestionRes(flag.code)),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
-            }
+            GapFlagRowCard(
+                flag = flag,
+                isChecked = flag.id in checkedGapIds,
+                onToggleGap = onToggleGap,
+            )
         }
 
         if (isProActive) {
             ProInsightsSection(bundleAnalysis = bundleAnalysis, policies = policies)
         } else {
             SurfaceBannerProLocked(onUpgradeClick = onOpenProPaywall)
+        }
+    }
+}
+
+@Composable
+private fun GapFlagRowCard(
+    flag: CoverageGapFlag,
+    isChecked: Boolean,
+    onToggleGap: (String) -> Unit,
+) {
+    val severityText = when (flag.severity) {
+        GapSeverity.CRITICAL -> stringResource(R.string.severity_critical)
+        GapSeverity.WARNING -> stringResource(R.string.severity_warning)
+        GapSeverity.OPTIMAL -> stringResource(R.string.severity_optimal)
+    }
+    val severityColor = when (flag.severity) {
+        GapSeverity.CRITICAL -> MaterialTheme.colorScheme.error
+        GapSeverity.WARNING -> MaterialTheme.colorScheme.secondary
+        GapSeverity.OPTIMAL -> MaterialTheme.colorScheme.tertiary
+    }
+
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(
+                color = MaterialTheme.colorScheme.surfaceContainerLowest,
+                shape = RoundedCornerShape(10.dp),
+            )
+            .border(
+                width = 1.dp,
+                color = MaterialTheme.colorScheme.outline,
+                shape = RoundedCornerShape(10.dp),
+            )
+            .clickable { onToggleGap(flag.id) }
+            .testTag("gap_item_${flag.id}")
+            .padding(12.dp),
+        verticalAlignment = Alignment.Top,
+    ) {
+        Checkbox(
+            checked = isChecked,
+            onCheckedChange = { onToggleGap(flag.id) },
+        )
+        Column(modifier = Modifier.weight(1f)) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+            ) {
+                Text(
+                    text = "${flag.carrierName} · $severityText",
+                    style = MaterialTheme.typography.labelMedium,
+                    color = severityColor,
+                )
+                Text(
+                    text = PolicyComparisonEngine.formatCurrency(flag.estimatedRiskUsd),
+                    style = TabularMetricStyle,
+                    color = severityColor,
+                )
+            }
+            Spacer(modifier = Modifier.height(4.dp))
+            Text(
+                text = stringResource(gapTitleRes(flag.code)),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurface,
+            )
+            Spacer(modifier = Modifier.height(2.dp))
+            Text(
+                text = stringResource(agentQuestionRes(flag.code)),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
         }
     }
 }

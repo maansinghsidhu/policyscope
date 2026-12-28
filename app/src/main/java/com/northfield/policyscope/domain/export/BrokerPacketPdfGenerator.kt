@@ -1,6 +1,7 @@
 package com.northfield.policyscope.domain.export
 
 import android.content.Context
+import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.Typeface
@@ -21,6 +22,14 @@ data class BrokerPacketRequest(
     val gaps: List<CoverageGapFlag>,
     val scenario: ClaimScenarioType,
     val grossLossUsd: Double,
+)
+
+private class PdfPaintSet(
+    val header: Paint,
+    val subHeader: Paint,
+    val body: Paint,
+    val alert: Paint,
+    val line: Paint,
 )
 
 object BrokerPacketPdfGenerator {
@@ -49,87 +58,85 @@ object BrokerPacketPdfGenerator {
     }
 
     private fun renderPacketContent(
-        canvas: android.graphics.Canvas,
+        canvas: Canvas,
         request: BrokerPacketRequest,
     ) {
-        val headerPaint = createPaint("#0F172A", 18f, Typeface.SANS_SERIF, Typeface.BOLD)
-        val subPaint = createPaint("#0369A1", 11f, Typeface.SANS_SERIF, Typeface.BOLD)
-        val bodyPaint = createPaint("#1E293B", 9.5f, Typeface.MONOSPACE, Typeface.NORMAL)
-        val alertPaint = createPaint("#DC2626", 9.5f, Typeface.SANS_SERIF, Typeface.BOLD)
-        val linePaint = Paint().apply {
-            color = Color.parseColor("#CBD5E1")
-            strokeWidth = 1f
-        }
+        val paints = PdfPaintSet(
+            header = createPaint("#0F172A", 18f, Typeface.SANS_SERIF, Typeface.BOLD),
+            subHeader = createPaint("#0369A1", 11f, Typeface.SANS_SERIF, Typeface.BOLD),
+            body = createPaint("#1E293B", 9.5f, Typeface.MONOSPACE, Typeface.NORMAL),
+            alert = createPaint("#DC2626", 9.5f, Typeface.SANS_SERIF, Typeface.BOLD),
+            line = Paint().apply {
+                color = Color.parseColor("#CBD5E1")
+                strokeWidth = 1f
+            },
+        )
 
         var y = 44f
-        canvas.drawText("PolicyScope — Coverage & Renewal Negotiation Packet", MARGIN_X, y, headerPaint)
+        canvas.drawText("PolicyScope — Coverage & Renewal Negotiation Packet", MARGIN_X, y, paints.header)
         y += 18f
         val simLoss = PolicyComparisonEngine.formatCurrency(request.grossLossUsd)
         val sub = "Scenario: ${request.scenario.name} ($simLoss) | " +
             "${request.policyA.carrierName} vs ${request.policyB.carrierName}"
-        canvas.drawText(sub, MARGIN_X, y, subPaint)
+        canvas.drawText(sub, MARGIN_X, y, paints.subHeader)
         y += 12f
-        canvas.drawLine(MARGIN_X, y, PAGE_WIDTH - MARGIN_X, y, linePaint)
+        canvas.drawLine(MARGIN_X, y, PAGE_WIDTH - MARGIN_X, y, paints.line)
         y += 20f
 
-        y = drawMatrixSection(canvas, request, y, subPaint, bodyPaint, linePaint)
-        drawGapsSection(canvas, request.gaps, y, subPaint, alertPaint, linePaint)
+        y = drawMatrixSection(canvas, request, y, paints)
+        drawGapsSection(canvas, request.gaps, y, paints)
     }
 
     private fun drawMatrixSection(
-        canvas: android.graphics.Canvas,
+        canvas: Canvas,
         request: BrokerPacketRequest,
         startY: Float,
-        subPaint: Paint,
-        bodyPaint: Paint,
-        linePaint: Paint,
+        paints: PdfPaintSet,
     ): Float {
         var y = startY
-        canvas.drawText("COVERAGE MATRIX", MARGIN_X, y, subPaint)
+        canvas.drawText("COVERAGE MATRIX", MARGIN_X, y, paints.subHeader)
         y += 14f
-        canvas.drawText("Metric", MARGIN_X, y, bodyPaint)
-        canvas.drawText(request.policyA.carrierName.take(18), 205f, y, bodyPaint)
-        canvas.drawText(request.policyB.carrierName.take(18), 340f, y, bodyPaint)
-        canvas.drawText("Delta", 485f, y, bodyPaint)
+        canvas.drawText("Metric", MARGIN_X, y, paints.body)
+        canvas.drawText(request.policyA.carrierName.take(18), 205f, y, paints.body)
+        canvas.drawText(request.policyB.carrierName.take(18), 340f, y, paints.body)
+        canvas.drawText("Delta", 485f, y, paints.body)
         y += 6f
-        canvas.drawLine(MARGIN_X, y, PAGE_WIDTH - MARGIN_X, y, linePaint)
+        canvas.drawLine(MARGIN_X, y, PAGE_WIDTH - MARGIN_X, y, paints.line)
         y += 14f
 
         for (row in request.rows.take(MAX_ROWS_PER_PAGE)) {
-            canvas.drawText(row.rowType.name.replace('_', ' ').take(24), MARGIN_X, y, bodyPaint)
-            canvas.drawText(row.policyAValue.take(18), 205f, y, bodyPaint)
-            canvas.drawText(row.policyBValue.take(18), 340f, y, bodyPaint)
-            canvas.drawText(row.deltaBadge.take(12), 485f, y, bodyPaint)
+            canvas.drawText(row.rowType.name.replace('_', ' ').take(24), MARGIN_X, y, paints.body)
+            canvas.drawText(row.policyAValue.take(18), 205f, y, paints.body)
+            canvas.drawText(row.policyBValue.take(18), 340f, y, paints.body)
+            canvas.drawText(row.deltaBadge.take(12), 485f, y, paints.body)
             y += 15f
         }
         val cPolicy = request.policyC
         if (cPolicy != null) {
             y += 8f
             val cLabel = "3rd Carrier Benchmark: ${cPolicy.carrierName} (${cPolicy.policyNumber})"
-            canvas.drawText(cLabel, MARGIN_X, y, bodyPaint)
+            canvas.drawText(cLabel, MARGIN_X, y, paints.body)
             y += 16f
         }
         return y
     }
 
     private fun drawGapsSection(
-        canvas: android.graphics.Canvas,
+        canvas: Canvas,
         gaps: List<CoverageGapFlag>,
         startY: Float,
-        subPaint: Paint,
-        alertPaint: Paint,
-        linePaint: Paint,
+        paints: PdfPaintSet,
     ) {
         var y = startY + 10f
-        canvas.drawLine(MARGIN_X, y, PAGE_WIDTH - MARGIN_X, y, linePaint)
+        canvas.drawLine(MARGIN_X, y, PAGE_WIDTH - MARGIN_X, y, paints.line)
         y += 18f
-        canvas.drawText("BROKER / AGENT ACTION ITEMS", MARGIN_X, y, subPaint)
+        canvas.drawText("BROKER / AGENT ACTION ITEMS", MARGIN_X, y, paints.subHeader)
         y += 16f
         for (gap in gaps.take(8)) {
             val riskText = PolicyComparisonEngine.formatCurrency(gap.estimatedRiskUsd)
             val line = "[${gap.severity.name}] ${gap.carrierName}: " +
                 "${gap.code.name.replace('_', ' ')} (Est. $riskText)"
-            canvas.drawText(line, MARGIN_X, y, alertPaint)
+            canvas.drawText(line, MARGIN_X, y, paints.alert)
             y += 15f
             if (y > PAGE_HEIGHT - 36f) break
         }

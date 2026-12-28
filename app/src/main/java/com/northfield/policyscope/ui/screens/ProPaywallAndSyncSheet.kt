@@ -221,7 +221,11 @@ private fun SkuPlanCard(
         Column(modifier = Modifier.weight(1f)) {
             Text(text = title, style = MaterialTheme.typography.titleSmall)
             if (badge != null) {
-                Text(text = badge, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
+                Text(
+                    text = badge,
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.primary,
+                )
             }
         }
         Button(onClick = onClick, modifier = Modifier.heightIn(min = 48.dp).testTag(tag)) {
@@ -256,7 +260,11 @@ private fun CloudBinderSyncCard(
                 Text(stringResource(R.string.action_sign_in_google))
             }
         } else {
-            Text(text = signedInEmail, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
+            Text(
+                text = signedInEmail,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.primary,
+            )
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Button(
                     onClick = onSyncBinder,

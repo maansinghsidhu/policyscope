@@ -36,7 +36,7 @@
     <string name="label_deductible">Franchigia</string>
     <string name="label_acv_haircut">Svalutazione ACV / Sotto-limite</string>
     <string name="label_waterfall_title">Cascata rimborso &amp; franchigia</string>
-    <string name="label_waterfall_subtitle">Trascina l'importo della perdita per confrontare l'esposizione reale a tuo carico</string>
+    <string name="label_waterfall_subtitle">Trascina l\'importo della perdita per confrontare l\'esposizione reale a tuo carico</string>
     <string name="scenario_roof_hail">Grandine sul tetto</string>
     <string name="scenario_water_backup">Infiltrazione acqua</string>
     <string name="scenario_kitchen_fire">Incendio in cucina</string>
@@ -46,7 +46,7 @@
     <string name="row_simulated_oop">Spesa simulata a tuo carico</string>
     <string name="row_dwelling_vehicle">Fabbricato (Cov A) / Veicolo</string>
     <string name="row_personal_property">Beni personali (Cov C)</string>
-    <string name="row_loss_of_use">Perdita d'uso (Cov D)</string>
+    <string name="row_loss_of_use">Perdita d\'uso (Cov D)</string>
     <string name="row_liability">Responsabilità civile (Cov E)</string>
     <string name="row_medical_payments">Spese mediche (Cov F)</string>
     <string name="row_wind_hail_deductible">Franchigia vento / grandine</string>
@@ -62,7 +62,7 @@
     <string name="severity_warning">Da verificare</string>
     <string name="severity_optimal">Allineato</string>
     <string name="gap_pct_wind_hail">La franchigia percentuale su vento/grandine aumenta la spesa in caso di tempesta</string>
-    <string name="gap_acv_roof">La tabella tetti ACV deduce l'ammortamento per età nei sinistri grandine</string>
+    <string name="gap_acv_roof">La tabella tetti ACV deduce l\'ammortamento per età nei sinistri grandine</string>
     <string name="gap_water_backup">Nessuna garanzia per riflusso o infiltrazione acqua rilevata</string>
     <string name="gap_low_jewelry">Sotto-limite gioielli inferiore alla soglia standard di 2.500 $</string>
     <string name="gap_low_liability">Responsabilità civile personale sotto la soglia consigliata di 300.000 $</string>
@@ -72,12 +72,12 @@
     <string name="agent_q_pct_wind_hail">Richiedi il costo annuale per convertire la franchigia percentuale vento/grandine in 1.000 $ fissi.</string>
     <string name="agent_q_acv_roof">Verifica se la clausola sul tetto può essere aggiornata da ACV a valore a nuovo (RCV).</string>
     <string name="agent_q_water_backup">Aggiungi almeno 10.000 $ di garanzia acqua e verifica la pompa di sentina.</string>
-    <string name="agent_q_low_jewelry">Richiedi un'estensione per i beni personali (gioielli) sopra il sotto-limite.</string>
-    <string name="agent_q_low_liability">Richiedi l'aumento della responsabilità civile (Cov E) a 500.000 $ o l'aggiunta di una polizza umbrella.</string>
+    <string name="agent_q_low_jewelry">Richiedi un\'estensione per i beni personali (gioielli) sopra il sotto-limite.</string>
+    <string name="agent_q_low_liability">Richiedi l\'aumento della responsabilità civile (Cov E) a 500.000 $ o l\'aggiunta di una polizza umbrella.</string>
     <string name="agent_q_ordinance_law" formatted="false">Aumenta la copertura per normative edilizie &amp; legge al 25% del fabbricato A.</string>
     <string name="agent_q_auto_gap">Aggiungi la protezione GAP finanziaria o verifica il valore di mercato.</string>
     <string name="agent_q_low_um">Aumenta la copertura per automobilista non assicurato per allinearla ai danni fisici.</string>
-    <string name="section_gap_flags">Coperture mancanti &amp; domande per l'agente</string>
+    <string name="section_gap_flags">Coperture mancanti &amp; domande per l\'agente</string>
     <string name="section_bundle_analyzer">Analizzatore pacchetto Casa + Auto (Pro)</string>
     <string name="section_renewal_creep">Rincari progressivi pluriennali (Pro)</string>
     <string name="empty_policies_title">Nessuna polizza caricata</string>
@@ -115,7 +115,7 @@
     <string name="settings_privacy_policy">Informativa sulla privacy</string>
     <string name="settings_privacy_url_summary">Zero pubblicità, zero tracker, database Room locale</string>
     <string name="widget_title">Controllo rinnovi PolicyScope</string>
-    <string name="widget_subtitle">Conto alla rovescia per il rinnovo &amp; scheda rapida franchigie d'emergenza</string>
+    <string name="widget_subtitle">Conto alla rovescia per il rinnovo &amp; scheda rapida franchigie d\'emergenza</string>
     <string name="widget_days_left">%1$d giorni al rinnovo</string>
     <string name="shortcut_simulator">Simula sinistro</string>
     <string name="shortcut_simulator_long">Apri cascata pagamenti sinistro</string>

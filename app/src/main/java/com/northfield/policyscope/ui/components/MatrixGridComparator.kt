@@ -380,23 +380,25 @@ fun scenarioLabelRes(scenario: ClaimScenarioType): Int =
         ClaimScenarioType.UNINSURED_MOTORIST -> R.string.scenario_uninsured_motorist
     }
 
+private val MATRIX_LABEL_MAP: Map<MatrixRowType, Int> = mapOf(
+    MatrixRowType.ANNUAL_PREMIUM to R.string.row_annual_premium,
+    MatrixRowType.SIMULATED_OUT_OF_POCKET to R.string.row_simulated_oop,
+    MatrixRowType.DWELLING_OR_VEHICLE to R.string.row_dwelling_vehicle,
+    MatrixRowType.OTHER_STRUCTURES to R.string.row_dwelling_vehicle,
+    MatrixRowType.PERSONAL_PROPERTY to R.string.row_personal_property,
+    MatrixRowType.LOSS_OF_USE to R.string.row_loss_of_use,
+    MatrixRowType.PERSONAL_LIABILITY to R.string.row_liability,
+    MatrixRowType.MEDICAL_PAYMENTS to R.string.row_medical_payments,
+    MatrixRowType.WIND_HAIL_DEDUCTIBLE to R.string.row_wind_hail_deductible,
+    MatrixRowType.ROOF_SETTLEMENT to R.string.row_roof_settlement,
+    MatrixRowType.WATER_BACKUP to R.string.row_water_backup,
+    MatrixRowType.ORDINANCE_LAW to R.string.row_ordinance_law,
+    MatrixRowType.JEWELRY_SUBLIMIT to R.string.row_jewelry_sublimit,
+    MatrixRowType.ELECTRONICS_SUBLIMIT to R.string.row_electronics_sublimit,
+    MatrixRowType.AUTO_COMP_COLLISION to R.string.row_auto_comp_collision,
+    MatrixRowType.UNINSURED_MOTORIST to R.string.row_uninsured_motorist,
+    MatrixRowType.GAP_LOAN_COVERAGE to R.string.row_gap_loan,
+)
+
 fun matrixRowLabelRes(rowType: MatrixRowType): Int =
-    when (rowType) {
-        MatrixRowType.ANNUAL_PREMIUM -> R.string.row_annual_premium
-        MatrixRowType.SIMULATED_OUT_OF_POCKET -> R.string.row_simulated_oop
-        MatrixRowType.DWELLING_OR_VEHICLE -> R.string.row_dwelling_vehicle
-        MatrixRowType.OTHER_STRUCTURES -> R.string.row_dwelling_vehicle
-        MatrixRowType.PERSONAL_PROPERTY -> R.string.row_personal_property
-        MatrixRowType.LOSS_OF_USE -> R.string.row_loss_of_use
-        MatrixRowType.PERSONAL_LIABILITY -> R.string.row_liability
-        MatrixRowType.MEDICAL_PAYMENTS -> R.string.row_medical_payments
-        MatrixRowType.WIND_HAIL_DEDUCTIBLE -> R.string.row_wind_hail_deductible
-        MatrixRowType.ROOF_SETTLEMENT -> R.string.row_roof_settlement
-        MatrixRowType.WATER_BACKUP -> R.string.row_water_backup
-        MatrixRowType.ORDINANCE_LAW -> R.string.row_ordinance_law
-        MatrixRowType.JEWELRY_SUBLIMIT -> R.string.row_jewelry_sublimit
-        MatrixRowType.ELECTRONICS_SUBLIMIT -> R.string.row_electronics_sublimit
-        MatrixRowType.AUTO_COMP_COLLISION -> R.string.row_auto_comp_collision
-        MatrixRowType.UNINSURED_MOTORIST -> R.string.row_uninsured_motorist
-        MatrixRowType.GAP_LOAN_COVERAGE -> R.string.row_gap_loan
-    }
+    MATRIX_LABEL_MAP[rowType] ?: R.string.row_dwelling_vehicle

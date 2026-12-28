@@ -66,15 +66,15 @@
     <string name="gap_water_backup">Kanalizasyon veya su geri tepme teminatı tespit edilmedi</string>
     <string name="gap_low_jewelry">Mücevher alt limiti 2.500 $ standart eşiğinin altında</string>
     <string name="gap_low_liability">Şahsi sorumluluk önerilen 300.000 $ tabanının altında</string>
-    <string name="gap_ordinance_law" formatted="false">Yönetmelik &amp; Kanun bina kodu yenileme teminatı %10'un altında</string>
+    <string name="gap_ordinance_law" formatted="false">Yönetmelik &amp; Kanun bina kodu yenileme teminatı %10\'un altında</string>
     <string name="gap_auto_gap">Araç poliçesinde kredi/leasing GAP teminatı eksik</string>
     <string name="gap_low_um">Sigortasız sürücü limiti 100.000 $ tabanının altında</string>
     <string name="agent_q_pct_wind_hail">Yüzdesel fırtına/dolu muafiyetini 1.000 $ sabite dönüştürme maliyetini sorun.</string>
     <string name="agent_q_acv_roof">Çatı teminatının ACV tarifesinden tam RCV (yenileme değeri) değerine yükseltilebileceğini doğrulayın.</string>
     <string name="agent_q_water_backup">En az 10.000 $ su geri tepme teminatı ekleyin ve dalgıç pompa teminatını onaylatın.</string>
     <string name="agent_q_low_jewelry">Alt limitin üzerindeki mücevherler için özel şahsi eşya zeyilnamesi fiyatı isteyin.</string>
-    <string name="agent_q_low_liability">Cov E şahsi sorumluluğunu 500.000 $'a çıkarmayı veya tamamlayıcı poliçe eklemeyi isteyin.</string>
-    <string name="agent_q_ordinance_law" formatted="false">Yönetmelik &amp; Kanun bina kodu teminatını Konut A'nın %25'ine yükseltin.</string>
+    <string name="agent_q_low_liability">Cov E şahsi sorumluluğunu 500.000 $\'a çıkarmayı veya tamamlayıcı poliçe eklemeyi isteyin.</string>
+    <string name="agent_q_ordinance_law" formatted="false">Yönetmelik &amp; Kanun bina kodu teminatını Konut A\'nın %25\'ine yükseltin.</string>
     <string name="agent_q_auto_gap">Kredi/leasing GAP muafiyeti ekleyin veya piyasa rayicini doğrulayın.</string>
     <string name="agent_q_low_um">Sigortasız sürücü teminatını bedeni hasar limitlerine eşitleyin.</string>
     <string name="section_gap_flags">Tespit Edilen Teminat Açıkları &amp; Acente Soruları</string>
@@ -105,7 +105,7 @@
     <string name="paywall_feature_pdf">Markalı broker teminat karşılaştırma PDF paketi</string>
     <string name="paywall_feature_sync">Cihazlar arası şifrelenmiş hane dosyası eşitlemesi</string>
     <string name="pro_active_badge">PRO AKTİF</string>
-    <string name="pro_locked_banner">3 şirket matrisi, Gemini PDF tarama ve prim takibi için Pro'yu kilidini açın</string>
+    <string name="pro_locked_banner">3 şirket matrisi, Gemini PDF tarama ve prim takibi için Pro\'yu kilidini açın</string>
     <string name="settings_title">Ayarlar &amp; Dosya Eşitleme</string>
     <string name="settings_dynamic_color">Material You Dinamik Renkler</string>
     <string name="settings_dynamic_color_desc">Swiss Cobalt teması yerine duvar kağıdı paletini kullan</string>

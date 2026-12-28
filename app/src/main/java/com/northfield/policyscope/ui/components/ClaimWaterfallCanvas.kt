@@ -209,7 +209,12 @@ private fun WaterfallBarCanvas(
         val barWidth = size.width
         val barHeight = size.height
         val radius = CornerRadius(6.dp.toPx(), 6.dp.toPx())
-        drawRoundRect(color = colorTrack, topLeft = Offset.Zero, size = Size(barWidth, barHeight), cornerRadius = radius)
+        drawRoundRect(
+            color = colorTrack,
+            topLeft = Offset.Zero,
+            size = Size(barWidth, barHeight),
+            cornerRadius = radius,
+        )
 
         val dedWidth = barWidth * dedFraction
         val haircutWidth = barWidth * haircutFraction
@@ -222,7 +227,11 @@ private fun WaterfallBarCanvas(
             drawRect(color = colorHaircut, topLeft = Offset(dedWidth, 0f), size = Size(haircutWidth, barHeight))
         }
         if (payoutWidth > 0f) {
-            drawRect(color = colorPayout, topLeft = Offset(dedWidth + haircutWidth, 0f), size = Size(payoutWidth, barHeight))
+            drawRect(
+                color = colorPayout,
+                topLeft = Offset(dedWidth + haircutWidth, 0f),
+                size = Size(payoutWidth, barHeight),
+            )
         }
         for (tick in 1..3) {
             val x = barWidth * (tick * 0.25f)
@@ -256,6 +265,10 @@ private fun LegendChip(
 ) {
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
         Box(modifier = Modifier.size(10.dp).background(color = color, shape = RoundedCornerShape(2.dp)))
-        Text(text = label, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(
+            text = label,
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
     }
 }

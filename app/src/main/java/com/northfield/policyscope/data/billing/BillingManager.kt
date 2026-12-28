@@ -140,7 +140,7 @@ class BillingManager(
         if (!billingClient.isReady || details == null) {
             stateFlow.update {
                 it.copy(
-                    statusMessage = "Play Store catalog unavailable offline. Use Debug Pro Preview to test Pro features.",
+                    statusMessage = "Play catalog unavailable offline. Use Debug Pro Preview to test Pro.",
                 )
             }
             return
