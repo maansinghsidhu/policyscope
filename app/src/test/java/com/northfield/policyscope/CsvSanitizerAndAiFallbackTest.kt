@@ -23,7 +23,7 @@ class CsvSanitizerAndAiFallbackTest {
         assertEquals("\"'+SUM(A1:A2)\"", CsvSanitizer.sanitizeCell("+SUM(A1:A2)"))
         assertEquals("\"'-100\"", CsvSanitizer.sanitizeCell("-100"))
         assertEquals("\"'@IMPORT\"", CsvSanitizer.sanitizeCell("@IMPORT"))
-        assertEquals("\"'\\tTAB\"", CsvSanitizer.sanitizeCell("\tTAB"))
+        assertEquals("\"'\tTAB\"", CsvSanitizer.sanitizeCell("\tTAB"))
     }
 
     @Test(expected = IllegalArgumentException::class)
