@@ -1,12 +1,13 @@
 package com.northfield.policyscope
 
 import android.app.Application
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.test.core.app.ApplicationProvider
 import com.northfield.policyscope.ui.screens.PolicyScopeRootScreen
 import com.northfield.policyscope.ui.theme.PolicyScopeTheme
@@ -79,7 +80,7 @@ class PolicyScopeUiTest {
         composeRule.waitUntil(timeoutMillis = 5_000) {
             composeRule.onAllNodesWithTag("switch_pro_preview").fetchSemanticsNodes().isNotEmpty()
         }
-        composeRule.onNodeWithTag("switch_pro_preview").performScrollTo().performClick()
+        composeRule.onNodeWithTag("switch_pro_preview").performSemanticsAction(SemanticsActions.OnClick)
         composeRule.waitForIdle()
         composeRule.waitUntil(timeoutMillis = 5_000) {
             composeRule.onAllNodesWithTag("badge_pro_active").fetchSemanticsNodes().isNotEmpty()

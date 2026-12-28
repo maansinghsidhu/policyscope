@@ -87,6 +87,46 @@ fun PolicyScopeRootScreen(
         }
     }
 
+    PolicyScopeScaffoldContent(
+        state = state,
+        activeTab = activeTab,
+        snackbarHostState = snackbarHostState,
+        onSelectTab = { activeTabName = it.name },
+        onOpenEditor = { policyId ->
+            editingPolicyId = policyId
+            showEditorSheet = true
+        },
+        onOpenPro = { showProSheet = true },
+        onOpenSettings = { showSettingsDialog = true },
+        viewModel = viewModel,
+    )
+
+    ActiveDialogsOverlay(
+        state = state,
+        viewModel = viewModel,
+        showEditorSheet = showEditorSheet,
+        editingPolicyId = editingPolicyId,
+        showProSheet = showProSheet,
+        showSettingsDialog = showSettingsDialog,
+        onCloseEditor = { showEditorSheet = false },
+        onOpenPro = { showProSheet = true },
+        onClosePro = { showProSheet = false },
+        onCloseSettings = { showSettingsDialog = false },
+    )
+}
+
+@Composable
+private fun PolicyScopeScaffoldContent(
+    state: PolicyScopeUiState,
+    activeTab: WorkspaceTab,
+    snackbarHostState: SnackbarHostState,
+    onSelectTab: (WorkspaceTab) -> Unit,
+    onOpenEditor: (String?) -> Unit,
+    onOpenPro: () -> Unit,
+    onOpenSettings: () -> Unit,
+    viewModel: PolicyScopeViewModel,
+) {
+    val context = LocalContext.current
     Scaffold(
         modifier = Modifier.fillMaxSize().semantics { testTagsAsResourceId = true },
         containerColor = MaterialTheme.colorScheme.background,
@@ -95,25 +135,16 @@ fun PolicyScopeRootScreen(
             PolicyScopeTopRail(
                 isProActive = state.isProActive,
                 activeTab = activeTab,
-                onSelectTab = { activeTabName = it.name },
-                onAddOrScanPolicy = {
-                    editingPolicyId = null
-                    showEditorSheet = true
-                },
-                onOpenPro = { showProSheet = true },
-                onOpenSettings = { showSettingsDialog = true },
+                onSelectTab = onSelectTab,
+                onAddOrScanPolicy = { onOpenEditor(null) },
+                onOpenPro = onOpenPro,
+                onOpenSettings = onOpenSettings,
             )
         },
         bottomBar = {
             BottomWorkspaceBar(
-                onAddPolicy = {
-                    editingPolicyId = null
-                    showEditorSheet = true
-                },
-                onAiScan = {
-                    editingPolicyId = null
-                    showEditorSheet = true
-                },
+                onAddPolicy = { onOpenEditor(null) },
+                onAiScan = { onOpenEditor(null) },
             )
         },
     ) { innerPadding ->
@@ -124,10 +155,7 @@ fun PolicyScopeRootScreen(
             onSelectScenario = viewModel::selectScenario,
             onLossChange = viewModel::updateSimulatedLoss,
             onSelectSlot = viewModel::selectPolicySlot,
-            onEditPolicy = {
-                editingPolicyId = it.id
-                showEditorSheet = true
-            },
+            onEditPolicy = { onOpenEditor(it.id) },
             onToggleGap = viewModel::toggleGapChecked,
             onExportCsv = {
                 viewModel.buildCsvShareIntent()?.let {
@@ -143,27 +171,11 @@ fun PolicyScopeRootScreen(
                     runCatching { context.startActivity(Intent.createChooser(it, null)) }
                 }
             },
-            onOpenPro = { showProSheet = true },
-            onAddFirstPolicy = {
-                editingPolicyId = null
-                showEditorSheet = true
-            },
+            onOpenPro = onOpenPro,
+            onAddFirstPolicy = { onOpenEditor(null) },
             onRetry = viewModel::clearStatusMessages,
         )
     }
-
-    ActiveDialogsOverlay(
-        state = state,
-        viewModel = viewModel,
-        showEditorSheet = showEditorSheet,
-        editingPolicyId = editingPolicyId,
-        showProSheet = showProSheet,
-        showSettingsDialog = showSettingsDialog,
-        onCloseEditor = { showEditorSheet = false },
-        onOpenPro = { showProSheet = true },
-        onClosePro = { showProSheet = false },
-        onCloseSettings = { showSettingsDialog = false },
-    )
 }
 
 @Composable
